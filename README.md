@@ -21,6 +21,7 @@ rear wheels keeps the robot from flipping backwards. More in
 | Path | Contents |
 |---|---|
 | `docs/` | Documentation website served by GitHub Pages: climbing simulator, build log, system map, drive console, firmware viewer |
+| `docs/poster/` | Project poster: HTML source, print-ready PDF (36 × 24 in) and preview image |
 | `arduino/StairClimberBT/` | Arduino sketch for the Uno |
 | `hardware/parts-list.md` | Parts and quantities |
 | `hardware/wiring.md` | Pin map and wiring checks |
@@ -44,6 +45,17 @@ rear wheels keeps the robot from flipping backwards. More in
 
 Speed keys only store the speed; it is applied with the next direction command.
 The sketch stops both wheels when no command has arrived for more than 1 s.
+
+## Poster
+
+![Stair Climber project poster](docs/poster/poster-preview.jpg)
+
+- Print-ready PDF, 36 × 24 in landscape: [`docs/poster/StairClimber_Poster_Group23.pdf`](docs/poster/StairClimber_Poster_Group23.pdf)
+- Source: [`docs/poster/index.html`](docs/poster/index.html), also viewable on the site. After editing it, regenerate the PDF from the repository root with the site served locally (see below):
+
+  ```
+  chrome --headless=new --no-pdf-header-footer --print-to-pdf=docs/poster/StairClimber_Poster_Group23.pdf "http://localhost:8000/docs/poster/index.html?bare"
+  ```
 
 ## Status
 

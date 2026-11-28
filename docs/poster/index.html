@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stair Climber · project poster · Group 23</title>
+  <meta name="description" content="Project poster (36 x 24 in) for the Stair Climber, a Bluetooth-controlled tri-lobe wheel stair-climbing robot.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <style>
+    /* Stair Climber poster: 36 x 24 in landscape. Edit the text below, then print to PDF
+       (Chrome: Print > Save as PDF, or the headless command in the README). */
+    @page { size: 36in 24in; margin: 0; }
+    :root {
+      --paper: #f6f1e7; --card: #fffdf8; --ink: #1c1a16; --ink-2: #4f4a41; --ink-3: #776f62;
+      --hair: #d9d0bf; --accent: #ff5b14; --accent-ink: #b23c00; --accent-soft: #ffe3d3;
+      --go: #12804a; --wait: #8f5d00; --wait-soft: #fbeccb; --cobalt: #2448d6;
+      --display: "Space Grotesk", "Bahnschrift", "Segoe UI", sans-serif;
+      --body: "Inter", "Segoe UI", Arial, sans-serif;
+      --mono: "JetBrains Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #6f6a61; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .poster {
+      position: relative;
+      width: 36in; height: 24in;
+      margin: 0 auto;
+      padding: 0.5in 0.6in 0.42in;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      background: var(--paper);
+      background-image: radial-gradient(#e3dac9 1.6px, transparent 1.7px);
+      background-size: 0.3in 0.3in;
+      color: var(--ink);
+      font: 400 20pt/1.35 var(--body);
+    }
+    @media screen { body { padding: 66px 0 24px; } body.bare { padding: 0; } .poster { zoom: var(--fit, 1); box-shadow: 0 0 0 1px #0003; } }
+    @media print { body { background: none; } .screen-bar { display: none !important; } }
+    .bare .screen-bar { display: none; }
+
+    /* ------------------------------------------------------------ masthead */
+    .masthead {
+      display: grid; grid-template-columns: 2.3in 1fr 2.3in; align-items: center; gap: 0.3in;
+      padding-bottom: 0.26in;
+      border-bottom: 0.07in solid var(--ink);
+      position: relative;
+    }
+    .masthead::after { content: ""; position: absolute; left: 0; bottom: -0.07in; width: 6in; height: 0.07in; background: var(--accent); }
+    .masthead .mark svg { width: 1.9in; height: 1.9in; display: block; }
+    .masthead-text { text-align: center; }
+    h1 { font: 700 76pt/1.05 var(--display); letter-spacing: -0.02em; margin: 0 0 0.12in; }
+    h1 .accent { color: var(--accent-ink); }
+    .affiliation { font: 600 32pt/1.2 var(--display); margin: 0 0 0.06in; color: var(--ink-2); }
+    .team { font: 500 28pt/1.25 var(--body); margin: 0 0 0.04in; }
+    .guide { font: 400 24pt/1.25 var(--body); margin: 0; color: var(--ink-2); }
+    .todo { background: var(--wait-soft); border: 3px dashed #d99a00; border-radius: 8px; padding: 0 0.12in; color: var(--wait); font-weight: 600; }
+    .masthead-side { display: flex; justify-content: flex-end; }
+    .masthead-photo { width: 1.95in; height: 1.95in; object-fit: cover; object-position: 50% 42%; border: 4px solid var(--ink); border-radius: 0.22in; box-shadow: 0.07in 0.07in 0 var(--accent); }
+    .badge { font: 700 17pt var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 0.05in 0.16in; border: 3px solid var(--ink); border-radius: 999px; background: var(--card); }
+    .badge--accent { background: var(--accent); }
+
+    /* ------------------------------------------------------------- columns */
+    .columns { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.16fr 1.04fr 0.98fr; gap: 0.5in; padding-top: 0.42in; }
+    .col { display: flex; flex-direction: column; gap: 0.3in; min-height: 0; }
+    .block h2 {
+      font: 700 31pt/1.1 var(--display); letter-spacing: -0.01em; text-align: center;
+      margin: 0 0 0.16in; padding-bottom: 0.12in;
+      background: linear-gradient(var(--accent), var(--accent)) center bottom / 1.3in 7px no-repeat, linear-gradient(var(--ink), var(--ink)) center bottom / 100% 3px no-repeat;
+    }
+    .block h2 .num { color: var(--accent-ink); }
+    .block p { margin: 0 0 0.12in; }
+    .block p:last-child, .block ul:last-child { margin-bottom: 0; }
+    .block ul { margin: 0 0 0.12in; padding-left: 0.3in; }
+    .block li { margin-bottom: 0.06in; }
+    .block li::marker { color: var(--accent); }
+    strong { font-weight: 700; }
+    .hl { color: var(--accent-ink); font-weight: 700; }
+    .small { font-size: 16pt; line-height: 1.35; color: var(--ink-2); }
+    .aim { font-size: 18.5pt; }
+
+    .block--lead { background: var(--ink); color: var(--paper); border-radius: 0.2in; padding: 0.2in 0.2in 0.22in; box-shadow: 0.09in 0.09in 0 var(--accent); }
+    .block--lead h2 { color: var(--accent); background: none; padding-bottom: 0; margin-bottom: 0.14in; }
+    .block--lead .inner { background: var(--card); color: var(--ink); border-radius: 0.12in; padding: 0.18in 0.22in; }
+
+    figure { margin: 0; }
+    figcaption { font: 500 15.5pt/1.3 var(--body); color: var(--ink-2); text-align: center; margin-top: 0.06in; }
+    .phase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.14in; margin-bottom: 0.14in; }
+    .phase-grid figure { background: var(--card); border: 3px solid var(--ink); border-radius: 0.12in; overflow: hidden; position: relative; }
+    .phase-grid svg { display: block; width: 100%; height: auto; }
+    .phase-grid figcaption { position: absolute; top: 0.07in; left: 0.1in; margin: 0; text-align: left; font: 700 17pt var(--display); color: var(--ink); }
+    .phase-grid figcaption b { display: inline-grid; place-items: center; width: 0.36in; height: 0.36in; border-radius: 50%; background: var(--accent); border: 2.5px solid var(--ink); margin-right: 0.06in; font-size: 15pt; }
+    .flow { font-size: 18.5pt; }
+    .flow b { color: var(--accent-ink); }
+    .cad-row { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 0.16in; align-items: start; }
+    .photo { display: block; width: 100%; border: 3px solid var(--ink); border-radius: 0.1in; object-fit: cover; background: #222; }
+    .cad-row .photo { height: 2.62in; }
+    .build-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.14in 0.16in; }
+    .build-grid .photo { aspect-ratio: 4 / 3; }
+    .build-grid figcaption { font-size: 14.5pt; }
+    .build-grid figcaption b { color: var(--accent-ink); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 18pt; line-height: 1.3; }
+    th, td { text-align: left; vertical-align: top; padding: 0.055in 0.08in; border-bottom: 2px solid var(--hair); }
+    thead th { font: 700 14pt var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); border-bottom: 3px solid var(--ink); }
+    .specs td:first-child { font-weight: 700; white-space: nowrap; width: 34%; }
+    .logic td:first-child { font: 700 17pt var(--mono); white-space: nowrap; }
+    .logic td.pos { color: var(--go); font-weight: 600; }
+    .logic td.neg { color: var(--cobalt); font-weight: 600; }
+    .pill { display: inline-block; font: 700 12.5pt var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 0.01in 0.1in; border-radius: 999px; border: 2px solid currentColor; color: var(--wait); background: var(--wait-soft); white-space: nowrap; }
+    code { font: 600 0.88em var(--mono); background: #efe8da; border-radius: 6px; padding: 0 0.06in; }
+
+    .block-diagram { display: block; width: 100%; height: auto; margin: 0 0 0.12in; }
+    .bd-nodes rect { fill: var(--card); stroke: var(--ink); stroke-width: 3; }
+    .bd-nodes rect.hot { fill: var(--accent); }
+    .bd-nodes text { font: 700 21px var(--display); fill: var(--ink); }
+    .bd-nodes text.sub { font: 500 14px var(--mono); fill: var(--ink-3); }
+    .bd-nodes text.sub-hot { fill: var(--ink); }
+    .bd-edges path { fill: none; stroke-width: 4; }
+    .bd-signal { stroke: var(--cobalt); }
+    .bd-radio { stroke: var(--cobalt); stroke-dasharray: 8 6; }
+    .bd-power { stroke: var(--accent); }
+    .bd-unsure { stroke: var(--accent); stroke-dasharray: 2 8; stroke-linecap: round; }
+    .bd-labels text { font: 600 15px var(--mono); fill: var(--ink-2); }
+
+    .status-list { list-style: none; padding: 0 !important; margin: 0 0 0.1in; }
+    .status-list li { position: relative; padding-left: 0.46in; margin-bottom: 0.1in; }
+    .status-list li::before { position: absolute; left: 0; top: 0.02in; width: 0.32in; height: 0.32in; border-radius: 50%; display: grid; place-items: center; font: 700 15pt var(--body); color: #fff; }
+    .status-list .done::before { content: "✓"; background: var(--go); }
+    .status-list .now::before { content: "…"; background: var(--accent); color: var(--ink); }
+    .results { border-top: 2px dashed var(--hair); padding-top: 0.1in; }
+
+    .qr-row { display: grid; grid-template-columns: 2.4in 1fr; gap: 0.25in; align-items: center; }
+    .qr-row svg.qr { width: 2.4in; height: 2.4in; display: block; border: 3px solid var(--ink); border-radius: 0.1in; }
+    .url { font: 600 15.5pt/1.35 var(--mono); color: var(--accent-ink); overflow-wrap: break-word; }
+    .refs { font-size: 14pt; line-height: 1.32; padding-left: 0.42in !important; margin: 0 0 0.12in; }
+    .refs li { margin-bottom: 0.05in; }
+    .refs li::marker { color: var(--ink-3); font-family: var(--mono); }
+    .credits { font-size: 13pt; line-height: 1.35; color: var(--ink-3); border-top: 2px solid var(--hair); padding-top: 0.08in; }
+
+    .screen-bar { position: fixed; top: 12px; left: 12px; z-index: 10; display: flex; gap: 10px; font: 600 14px/1 "Inter", sans-serif; }
+    .screen-bar a { background: #fffdf8; color: #1c1a16; text-decoration: none; padding: 10px 14px; border: 2px solid #1c1a16; border-radius: 999px; box-shadow: 2px 2px 0 #1c1a16; }
+    .screen-bar a.primary { background: #ff5b14; }
+  </style>
+</head>
+<body>
+  <nav class="screen-bar" aria-label="Poster actions">
+    <a href="../#poster">← Back to the site</a>
+    <a class="primary" href="StairClimber_Poster_Group23.pdf">Download PDF</a>
+  </nav>
+
+  <article class="poster" id="poster">
+    <header class="masthead">
+      <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5b14"/><path d="M28.50 16.00 Q25.16 8.84 18.12 12.32 Q15.39 11.04 9.75 5.17 Q5.22 11.65 11.75 16.00 Q12.01 19.01 9.75 26.83 Q17.62 27.51 18.12 19.68 Q20.60 17.95 28.50 16.00Z" fill="#1c1a16"/><circle cx="16" cy="16" r="2.4" fill="#ff5b14"/></svg></div>
+      <div class="masthead-text">
+        <h1>Stair Climber <span class="accent">—</span> A Tri-Lobe Wheel Stair-Climbing Robot</h1>
+        <p class="affiliation">Makerspace · Group 23 · Tinkerers' Lab, Sanjivani University</p>
+        <p class="team"><span class="todo">Team member names (leader first) — to be added</span></p>
+        <p class="guide">Project Guide: <span class="todo">to be added</span> · <span class="todo">Year &amp; branch</span> · Sanjivani University</p>
+      </div>
+      <div class="masthead-side">
+        <img class="masthead-photo" src="../images/thumbs/robot-front.jpg" alt="The Stair Climber robot">
+      </div>
+    </header>
+
+    <main class="columns">
+      <!-- ============================== column 1 -->
+      <div class="col">
+        <section class="block block--lead">
+          <h2>Problem</h2>
+          <div class="inner">
+            <p>Stairs are everywhere: homes, schools, hospitals and railway stations. Yet a single riser stops a trolley, a wheelchair or a small wheeled robot, so loads still go upstairs by hand.</p>
+            <p>Robots do climb stairs, using tracks, legs or special wheels [2,3], but each option has a price for a student build:</p>
+            <ul>
+              <li><strong>Round wheels:</strong> simple and efficient on flat floors, but a wheel only gets over steps much lower than its own radius.</li>
+              <li><strong>Tracks (crawlers):</strong> stable and grippy on stairs, but heavy, costly and mechanically complex; tracks wear and can come off.</li>
+              <li><strong>Legs:</strong> very capable on rough ground, but they need many actuators, sensors and complex control.</li>
+            </ul>
+            <p>Climbing is possible. The problem is cost and complexity for a machine a college workshop can build and repair.</p>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Solution</h2>
+          <p>Stair Climber replaces round wheels with <span class="hl">two laser-cut tri-lobe wheels</span>, each driven by its own geared DC motor, and is <span class="hl">driven from a phone over Bluetooth</span>. The star-wheel idea dates back to the 1960s [1] and has been used on stair-climbing robots such as Loper [2].</p>
+          <ul>
+            <li><strong>Climbing from the shape:</strong> a hooked lobe catches the step edge and the wheel vaults over it. No climbing sensors or extra actuators.</li>
+            <li><strong>Two motors do everything:</strong> both forward to drive and climb, opposite directions to spin on the spot.</li>
+            <li><strong>Cheap and repairable:</strong> MDF wheels, a bolted aluminium frame and off-the-shelf electronics.</li>
+          </ul>
+          <p class="aim"><strong>Design aim:</strong> low cost, simple, buildable in a student workshop. <em>This is the aim, not a measured result.</em></p>
+        </section>
+        <section class="block">
+          <h2>Steering and stability</h2>
+          <ul>
+            <li><strong>Differential steering:</strong> each wheel has its own motor on its own L298N channel. Same direction drives or climbs; opposite directions spin the robot on the spot at 70&nbsp;% speed.</li>
+            <li><strong>Long tail:</strong> the aluminium spine and two rear wheels keep the centre of gravity ahead of the rear contact, so the robot does not flip backwards mid-vault.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ============================== column 2 -->
+      <div class="col">
+        <section class="block">
+          <h2>Working principle</h2>
+          <div class="phase-grid">
+            <figure><figcaption><b>1</b>Roll</figcaption><svg viewBox="-1.200 -2.750 6.600 3.200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phase 1: Roll"><defs><pattern id="hatch-phase-1" width="0.22" height="0.22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.22" height="0.22" fill="#e9e2d4"/><line x1="0" y1="0" x2="0" y2="0.22" stroke="#cdbfa6" stroke-width="0.05"/></pattern><clipPath id="clip-phase-1"><rect x="-1.200" y="-2.750" width="6.600" height="3.200"/></clipPath></defs><g clip-path="url(#clip-phase-1)"><path d="M-2.200 0.450 L-2.200 0.000 L3.000 0.000 L3.000 -0.900 L4.485 -0.900 L4.485 -1.800 L5.970 -1.800 L5.970 -2.700 L6.400 -2.700 L6.400 0.450 Z" fill="url(#hatch-phase-1)" stroke="#1c1a16" stroke-width="0.04" stroke-linejoin="round"/><line x1="0.761" y1="-0.995" x2="-2.362" y2="-0.300" stroke="#1c1a16" stroke-width="0.17" stroke-linecap="round"/><line x1="0.761" y1="-0.995" x2="-2.362" y2="-0.300" stroke="#a9adb3" stroke-width="0.11" stroke-linecap="round"/><circle cx="-2.362" cy="-0.300" r="0.3" fill="#2b2925" stroke="#1c1a16" stroke-width="0.03"/><polyline points="0.000,-0.500 0.009,-0.515 0.018,-0.530 0.027,-0.545 0.037,-0.559 0.047,-0.574 0.057,-0.588 0.067,-0.602 0.078,-0.616 0.089,-0.629 0.100,-0.643 0.111,-0.656 0.123,-0.669 0.135,-0.682 0.147,-0.695 0.159,-0.707 0.171,-0.719 0.184,-0.731 0.197,-0.743 0.210,-0.755 0.223,-0.766 0.237,-0.777 0.250,-0.788 0.264,-0.799 0.278,-0.809 0.292,-0.819 0.307,-0.829 0.321,-0.839 0.336,-0.848 0.351,-0.857 0.366,-0.866 0.381,-0.875 0.397,-0.883 0.412,-0.891 0.428,-0.899 0.443,-0.906 0.459,-0.914 0.475,-0.921 0.491,-0.927 0.508,-0.934 0.524,-0.940 0.540,-0.946 0.557,-0.951 0.574,-0.956 0.590,-0.961 0.607,-0.966 0.624,-0.970 0.641,-0.974 0.658,-0.978 0.675,-0.982 0.692,-0.985 0.710,-0.988 0.727,-0.990 0.744,-0.993 0.761,-0.995" fill="none" stroke="#ff5b14" stroke-width="0.045" stroke-dasharray="0.12 0.1"/><g transform="translate(0.761 -0.995) scale(1,-1) rotate(-84.000)" opacity="1.0"><path d="M1.000 0.000 Q0.733 0.573 0.170 0.294 Q-0.049 0.397 -0.500 0.866 Q-0.862 0.348 -0.340 0.000 Q-0.319 -0.241 -0.500 -0.866 Q0.129 -0.921 0.170 -0.294 Q0.368 -0.156 1.000 -0.000Z" fill="#cfa274" stroke="#1c1a16" stroke-width="0.035" stroke-linejoin="round"/><circle cx="0.555" cy="0.078" r="0.035" fill="#1c1a16"/><circle cx="-0.345" cy="0.441" r="0.035" fill="#1c1a16"/><circle cx="-0.210" cy="-0.519" r="0.035" fill="#1c1a16"/><circle r="0.22" fill="#8b6440" stroke="#1c1a16" stroke-width="0.025"/><circle r="0.075" fill="#1c1a16"/></g><circle cx="0.866" cy="-0.000" r="0.11" fill="#ff5b14" stroke="#1c1a16" stroke-width="0.03"/></g></svg></figure>
+            <figure><figcaption><b>2</b>Hook</figcaption><svg viewBox="-1.200 -2.750 6.600 3.200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phase 2: Hook"><defs><pattern id="hatch-phase-2" width="0.22" height="0.22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.22" height="0.22" fill="#e9e2d4"/><line x1="0" y1="0" x2="0" y2="0.22" stroke="#cdbfa6" stroke-width="0.05"/></pattern><clipPath id="clip-phase-2"><rect x="-1.200" y="-2.750" width="6.600" height="3.200"/></clipPath></defs><g clip-path="url(#clip-phase-2)"><path d="M-2.200 0.450 L-2.200 0.000 L3.000 0.000 L3.000 -0.900 L4.485 -0.900 L4.485 -1.800 L5.970 -1.800 L5.970 -2.700 L6.400 -2.700 L6.400 0.450 Z" fill="url(#hatch-phase-2)" stroke="#1c1a16" stroke-width="0.04" stroke-linejoin="round"/><line x1="2.048" y1="-0.835" x2="-1.107" y2="-0.300" stroke="#1c1a16" stroke-width="0.17" stroke-linecap="round"/><line x1="2.048" y1="-0.835" x2="-1.107" y2="-0.300" stroke="#a9adb3" stroke-width="0.11" stroke-linecap="round"/><circle cx="-1.107" cy="-0.300" r="0.3" fill="#2b2925" stroke="#1c1a16" stroke-width="0.03"/><polyline points="0.000,-0.500 0.009,-0.515 0.018,-0.530 0.027,-0.545 0.037,-0.559 0.047,-0.574 0.057,-0.588 0.068,-0.602 0.078,-0.616 0.089,-0.630 0.100,-0.643 0.112,-0.657 0.123,-0.670 0.135,-0.683 0.147,-0.695 0.160,-0.708 0.172,-0.720 0.185,-0.732 0.198,-0.744 0.211,-0.756 0.224,-0.767 0.238,-0.778 0.252,-0.789 0.266,-0.800 0.280,-0.810 0.294,-0.820 0.308,-0.830 0.323,-0.840 0.338,-0.849 0.353,-0.858 0.368,-0.867 0.383,-0.876 0.399,-0.884 0.414,-0.892 0.430,-0.900 0.446,-0.907 0.462,-0.915 0.478,-0.922 0.494,-0.928 0.510,-0.935 0.527,-0.941 0.543,-0.946 0.560,-0.952 0.577,-0.957 0.593,-0.962 0.610,-0.967 0.627,-0.971 0.644,-0.975 0.662,-0.979 0.679,-0.982 0.696,-0.985 0.713,-0.988 0.731,-0.991 0.748,-0.993 0.765,-0.995 0.783,-0.997 0.800,-0.998 0.818,-0.999 0.835,-1.000 0.853,-1.000 0.870,-1.000 0.888,-1.000 0.905,-0.999 0.923,-0.998 0.940,-0.997 0.958,-0.996 0.975,-0.994 0.993,-0.992 1.010,-0.990 1.027,-0.987 1.045,-0.984 1.062,-0.981 1.079,-0.977 1.096,-0.973 1.113,-0.969 1.130,-0.965 1.147,-0.960 1.164,-0.955 1.180,-0.949 1.197,-0.944 1.214,-0.938 1.230,-0.931 1.246,-0.925 1.262,-0.918 1.278,-0.911 1.294,-0.904 1.310,-0.896 1.326,-0.888 1.341,-0.880 1.356,-0.871 1.372,-0.863 1.387,-0.854 1.402,-0.844 1.416,-0.835 1.431,-0.825 1.445,-0.815 1.459,-0.805 1.473,-0.794 1.487,-0.784 1.501,-0.773 1.514,-0.761 1.528,-0.750 1.541,-0.738 1.553,-0.726 1.566,-0.714 1.579,-0.702 1.591,-0.689 1.603,-0.676 1.614,-0.663 1.626,-0.650 1.637,-0.637 1.648,-0.623 1.659,-0.609 1.670,-0.595 1.680,-0.581 1.690,-0.567 1.700,-0.552 1.709,-0.537 1.719,-0.523 1.728,-0.508 1.736,-0.508 1.745,-0.523 1.755,-0.537 1.764,-0.552 1.774,-0.567 1.784,-0.581 1.794,-0.595 1.805,-0.609 1.816,-0.623 1.827,-0.637 1.838,-0.650 1.850,-0.663 1.861,-0.676 1.873,-0.689 1.886,-0.702 1.898,-0.714 1.911,-0.726 1.923,-0.738 1.936,-0.750 1.950,-0.761 1.963,-0.773 1.977,-0.784 1.991,-0.794 2.005,-0.805 2.019,-0.815 2.033,-0.825 2.048,-0.835" fill="none" stroke="#ff5b14" stroke-width="0.045" stroke-dasharray="0.12 0.1"/><g transform="translate(2.048 -0.835) scale(1,-1) rotate(-176.608)" opacity="1.0"><path d="M1.000 0.000 Q0.733 0.573 0.170 0.294 Q-0.049 0.397 -0.500 0.866 Q-0.862 0.348 -0.340 0.000 Q-0.319 -0.241 -0.500 -0.866 Q0.129 -0.921 0.170 -0.294 Q0.368 -0.156 1.000 -0.000Z" fill="#cfa274" stroke="#1c1a16" stroke-width="0.035" stroke-linejoin="round"/><circle cx="0.555" cy="0.078" r="0.035" fill="#1c1a16"/><circle cx="-0.345" cy="0.441" r="0.035" fill="#1c1a16"/><circle cx="-0.210" cy="-0.519" r="0.035" fill="#1c1a16"/><circle r="0.22" fill="#8b6440" stroke="#1c1a16" stroke-width="0.025"/><circle r="0.075" fill="#1c1a16"/></g><circle cx="2.598" cy="0.000" r="0.11" fill="#ff5b14" stroke="#1c1a16" stroke-width="0.03"/></g></svg></figure>
+            <figure><figcaption><b>3</b>Vault</figcaption><svg viewBox="-1.200 -2.750 6.600 3.200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phase 3: Vault"><defs><pattern id="hatch-phase-3" width="0.22" height="0.22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.22" height="0.22" fill="#e9e2d4"/><line x1="0" y1="0" x2="0" y2="0.22" stroke="#cdbfa6" stroke-width="0.05"/></pattern><clipPath id="clip-phase-3"><rect x="-1.200" y="-2.750" width="6.600" height="3.200"/></clipPath></defs><g clip-path="url(#clip-phase-3)"><path d="M-2.200 0.450 L-2.200 0.000 L3.000 0.000 L3.000 -0.900 L4.485 -0.900 L4.485 -1.800 L5.970 -1.800 L5.970 -2.700 L6.400 -2.700 L6.400 0.450 Z" fill="url(#hatch-phase-3)" stroke="#1c1a16" stroke-width="0.04" stroke-linejoin="round"/><line x1="2.604" y1="-1.000" x2="-0.519" y2="-0.300" stroke="#1c1a16" stroke-width="0.17" stroke-linecap="round"/><line x1="2.604" y1="-1.000" x2="-0.519" y2="-0.300" stroke="#a9adb3" stroke-width="0.11" stroke-linecap="round"/><circle cx="-0.519" cy="-0.300" r="0.3" fill="#2b2925" stroke="#1c1a16" stroke-width="0.03"/><polyline points="0.000,-0.500 0.009,-0.515 0.018,-0.530 0.027,-0.545 0.037,-0.559 0.047,-0.574 0.057,-0.588 0.068,-0.602 0.078,-0.616 0.089,-0.630 0.100,-0.643 0.112,-0.656 0.123,-0.669 0.135,-0.682 0.147,-0.695 0.159,-0.707 0.172,-0.720 0.184,-0.732 0.197,-0.744 0.210,-0.755 0.224,-0.766 0.237,-0.778 0.251,-0.788 0.265,-0.799 0.279,-0.809 0.293,-0.820 0.307,-0.829 0.322,-0.839 0.337,-0.848 0.352,-0.858 0.367,-0.866 0.382,-0.875 0.397,-0.883 0.413,-0.891 0.429,-0.899 0.444,-0.907 0.460,-0.914 0.476,-0.921 0.492,-0.928 0.509,-0.934 0.525,-0.940 0.542,-0.946 0.558,-0.951 0.575,-0.957 0.592,-0.962 0.609,-0.966 0.625,-0.971 0.642,-0.975 0.660,-0.978 0.677,-0.982 0.694,-0.985 0.711,-0.988 0.728,-0.990 0.746,-0.993 0.763,-0.995 0.781,-0.996 0.798,-0.998 0.815,-0.999 0.833,-0.999 0.850,-1.000 0.868,-1.000 0.885,-1.000 0.903,-0.999 0.920,-0.999 0.938,-0.997 0.955,-0.996 0.973,-0.994 0.990,-0.992 1.007,-0.990 1.025,-0.987 1.042,-0.984 1.059,-0.981 1.076,-0.978 1.093,-0.974 1.110,-0.970 1.127,-0.965 1.144,-0.961 1.161,-0.956 1.177,-0.950 1.194,-0.945 1.210,-0.939 1.227,-0.933 1.243,-0.926 1.259,-0.920 1.275,-0.913 1.291,-0.905 1.307,-0.898 1.322,-0.890 1.338,-0.882 1.353,-0.873 1.368,-0.865 1.383,-0.856 1.398,-0.847 1.413,-0.837 1.428,-0.827 1.442,-0.818 1.456,-0.807 1.470,-0.797 1.484,-0.786 1.498,-0.775 1.511,-0.764 1.524,-0.753 1.537,-0.741 1.550,-0.729 1.563,-0.717 1.575,-0.705 1.588,-0.692 1.600,-0.680 1.611,-0.667 1.623,-0.654 1.634,-0.640 1.645,-0.627 1.656,-0.613 1.667,-0.599 1.677,-0.585 1.687,-0.571 1.697,-0.556 1.707,-0.542 1.716,-0.527 1.725,-0.512 1.734,-0.503 1.743,-0.518 1.752,-0.533 1.761,-0.548 1.771,-0.562 1.781,-0.577 1.791,-0.591 1.802,-0.605 1.812,-0.619 1.823,-0.632 1.835,-0.646 1.846,-0.659 1.858,-0.672 1.869,-0.685 1.882,-0.698 1.894,-0.710 1.906,-0.722 1.919,-0.734 1.932,-0.746 1.945,-0.757 1.959,-0.769 1.972,-0.780 1.986,-0.791 2.000,-0.801 2.014,-0.812 2.028,-0.822 2.043,-0.831 2.057,-0.841 2.072,-0.850 2.087,-0.859 2.102,-0.868 2.117,-0.877 2.133,-0.885 2.148,-0.893 2.164,-0.901 2.180,-0.908 2.196,-0.915 2.212,-0.922 2.228,-0.929 2.244,-0.935 2.261,-0.941 2.277,-0.947 2.294,-0.953 2.310,-0.958 2.327,-0.963 2.344,-0.967 2.361,-0.971 2.378,-0.975 2.395,-0.979 2.412,-0.983 2.429,-0.986 2.447,-0.988 2.464,-0.991 2.481,-0.993 2.499,-0.995 2.516,-0.997 2.534,-0.998 2.551,-0.999 2.569,-1.000 2.586,-1.000 2.604,-1.000" fill="none" stroke="#ff5b14" stroke-width="0.045" stroke-dasharray="0.12 0.1"/><g transform="translate(2.604 -1.000) scale(1,-1) rotate(-210.312)" opacity="1.0"><path d="M1.000 0.000 Q0.733 0.573 0.170 0.294 Q-0.049 0.397 -0.500 0.866 Q-0.862 0.348 -0.340 0.000 Q-0.319 -0.241 -0.500 -0.866 Q0.129 -0.921 0.170 -0.294 Q0.368 -0.156 1.000 -0.000Z" fill="#cfa274" stroke="#1c1a16" stroke-width="0.035" stroke-linejoin="round"/><circle cx="0.555" cy="0.078" r="0.035" fill="#1c1a16"/><circle cx="-0.345" cy="0.441" r="0.035" fill="#1c1a16"/><circle cx="-0.210" cy="-0.519" r="0.035" fill="#1c1a16"/><circle r="0.22" fill="#8b6440" stroke="#1c1a16" stroke-width="0.025"/><circle r="0.075" fill="#1c1a16"/></g><circle cx="2.598" cy="0.000" r="0.11" fill="#ff5b14" stroke="#1c1a16" stroke-width="0.03"/></g></svg></figure>
+            <figure><figcaption><b>4</b>Land</figcaption><svg viewBox="-1.200 -2.750 6.600 3.200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phase 4: Land"><defs><pattern id="hatch-phase-4" width="0.22" height="0.22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="0.22" height="0.22" fill="#e9e2d4"/><line x1="0" y1="0" x2="0" y2="0.22" stroke="#cdbfa6" stroke-width="0.05"/></pattern><clipPath id="clip-phase-4"><rect x="-1.200" y="-2.750" width="6.600" height="3.200"/></clipPath></defs><g clip-path="url(#clip-phase-4)"><path d="M-2.200 0.450 L-2.200 0.000 L3.000 0.000 L3.000 -0.900 L4.485 -0.900 L4.485 -1.800 L5.970 -1.800 L5.970 -2.700 L6.400 -2.700 L6.400 0.450 Z" fill="url(#hatch-phase-4)" stroke="#1c1a16" stroke-width="0.04" stroke-linejoin="round"/><line x1="3.078" y1="-0.877" x2="-0.069" y2="-0.300" stroke="#1c1a16" stroke-width="0.17" stroke-linecap="round"/><line x1="3.078" y1="-0.877" x2="-0.069" y2="-0.300" stroke="#a9adb3" stroke-width="0.11" stroke-linecap="round"/><circle cx="-0.069" cy="-0.300" r="0.3" fill="#2b2925" stroke="#1c1a16" stroke-width="0.03"/><polyline points="0.000,-0.500 0.009,-0.515 0.018,-0.530 0.027,-0.545 0.037,-0.559 0.047,-0.574 0.057,-0.588 0.068,-0.602 0.078,-0.616 0.089,-0.630 0.100,-0.643 0.112,-0.657 0.123,-0.670 0.135,-0.683 0.147,-0.695 0.160,-0.708 0.172,-0.720 0.185,-0.732 0.198,-0.744 0.211,-0.755 0.224,-0.767 0.238,-0.778 0.251,-0.789 0.265,-0.799 0.279,-0.810 0.294,-0.820 0.308,-0.830 0.323,-0.840 0.337,-0.849 0.352,-0.858 0.368,-0.867 0.383,-0.875 0.398,-0.884 0.414,-0.892 0.429,-0.900 0.445,-0.907 0.461,-0.914 0.477,-0.921 0.493,-0.928 0.510,-0.934 0.526,-0.940 0.543,-0.946 0.559,-0.952 0.576,-0.957 0.593,-0.962 0.610,-0.967 0.627,-0.971 0.644,-0.975 0.661,-0.979 0.678,-0.982 0.695,-0.985 0.713,-0.988 0.730,-0.991 0.747,-0.993 0.765,-0.995 0.782,-0.996 0.800,-0.998 0.817,-0.999 0.834,-1.000 0.852,-1.000 0.870,-1.000 0.887,-1.000 0.905,-0.999 0.922,-0.998 0.939,-0.997 0.957,-0.996 0.974,-0.994 0.992,-0.992 1.009,-0.990 1.026,-0.987 1.044,-0.984 1.061,-0.981 1.078,-0.977 1.095,-0.973 1.112,-0.969 1.129,-0.965 1.146,-0.960 1.163,-0.955 1.179,-0.950 1.196,-0.944 1.212,-0.938 1.229,-0.932 1.245,-0.925 1.261,-0.919 1.277,-0.912 1.293,-0.904 1.309,-0.897 1.325,-0.889 1.340,-0.881 1.355,-0.872 1.371,-0.863 1.386,-0.854 1.400,-0.845 1.415,-0.836 1.430,-0.826 1.444,-0.816 1.458,-0.806 1.472,-0.795 1.486,-0.784 1.500,-0.774 1.513,-0.762 1.527,-0.751 1.540,-0.739 1.552,-0.727 1.565,-0.715 1.577,-0.703 1.590,-0.690 1.602,-0.677 1.613,-0.664 1.625,-0.651 1.636,-0.638 1.647,-0.624 1.658,-0.611 1.669,-0.597 1.679,-0.582 1.689,-0.568 1.699,-0.554 1.708,-0.539 1.718,-0.524 1.727,-0.509 1.736,-0.506 1.745,-0.521 1.754,-0.536 1.763,-0.551 1.773,-0.565 1.783,-0.580 1.793,-0.594 1.804,-0.608 1.815,-0.622 1.826,-0.635 1.837,-0.649 1.848,-0.662 1.860,-0.675 1.872,-0.688 1.884,-0.700 1.897,-0.713 1.909,-0.725 1.922,-0.737 1.935,-0.748 1.948,-0.760 1.962,-0.771 1.975,-0.782 1.989,-0.793 2.003,-0.804 2.017,-0.814 2.031,-0.824 2.046,-0.834 2.061,-0.843 2.075,-0.853 2.090,-0.862 2.106,-0.870 2.121,-0.879 2.136,-0.887 2.152,-0.895 2.168,-0.903 2.184,-0.910 2.200,-0.917 2.216,-0.924 2.232,-0.931 2.248,-0.937 2.265,-0.943 2.281,-0.949 2.298,-0.954 2.315,-0.959 2.332,-0.964 2.349,-0.968 2.366,-0.973 2.383,-0.977 2.400,-0.980 2.417,-0.983 2.434,-0.986 2.451,-0.989 2.469,-0.992 2.486,-0.994 2.504,-0.996 2.521,-0.997 2.539,-0.998 2.556,-0.999 2.574,-1.000 2.591,-1.000 2.609,-1.000 2.626,-1.000 2.644,-0.999 2.661,-0.998 2.679,-0.997 2.696,-0.995 2.713,-0.993 2.731,-0.991 2.748,-0.989 2.765,-0.986 2.783,-0.983 2.800,-0.979 2.817,-0.976 2.834,-0.972 2.851,-0.968 2.868,-0.963 2.885,-0.958 2.901,-0.953 2.918,-0.947 2.935,-0.942 2.951,-0.936 2.967,-0.929 2.984,-0.923 3.000,-0.916 3.016,-0.909 3.031,-0.901 3.047,-0.893 3.063,-0.885 3.078,-0.877" fill="none" stroke="#ff5b14" stroke-width="0.045" stroke-dasharray="0.12 0.1"/><g transform="translate(3.078 -0.877) scale(1,-1) rotate(-238.694)" opacity="1.0"><path d="M1.000 0.000 Q0.733 0.573 0.170 0.294 Q-0.049 0.397 -0.500 0.866 Q-0.862 0.348 -0.340 0.000 Q-0.319 -0.241 -0.500 -0.866 Q0.129 -0.921 0.170 -0.294 Q0.368 -0.156 1.000 -0.000Z" fill="#cfa274" stroke="#1c1a16" stroke-width="0.035" stroke-linejoin="round"/><circle cx="0.555" cy="0.078" r="0.035" fill="#1c1a16"/><circle cx="-0.345" cy="0.441" r="0.035" fill="#1c1a16"/><circle cx="-0.210" cy="-0.519" r="0.035" fill="#1c1a16"/><circle r="0.22" fill="#8b6440" stroke="#1c1a16" stroke-width="0.025"/><circle r="0.075" fill="#1c1a16"/></g><circle cx="4.078" cy="-0.900" r="0.11" fill="#ff5b14" stroke="#1c1a16" stroke-width="0.03"/></g></svg></figure>
+          </div>
+          <p class="flow"><b>1</b> On the floor the wheel tips from lobe to lobe. <b>2</b> A lobe reaches the step; its concave edge seats over the nose. <b>3</b> The motor keeps turning, so the wheel vaults about the hooked lobe and lifts the axle. <b>4</b> The next lobe lands on the tread and the spine drags the rear wheels up behind.</p>
+          <p class="small">Side view from the website's simulator (orange dot = lobe tip carrying the wheel, dashed line = axle path). Idealised: tips do not slip, riser 0.9&nbsp;R (R = axle to lobe tip). Conceptual, not measured.</p>
+        </section>
+
+        <section class="block">
+          <h2>CAD (SolidWorks)</h2>
+          <div class="cad-row">
+            <figure><img class="photo" src="../images/cad-wheel.jpg" alt="SolidWorks part of the tri-lobe wheel"><figcaption>Wheel part: one closed sketch, one extrusion (CAD material Nylon 6/10; built in MDF)</figcaption></figure>
+            <figure><img class="photo" src="../images/cad-chassis.jpg" alt="SolidWorks chassis assembly" style="object-position: 50% 45%"><figcaption>Chassis assembly</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Build: fabrication to final assembly</h2>
+          <div class="build-grid">
+            <figure><img class="photo" src="../images/wheel-laser-cut.jpg" alt="Laser-cut MDF tri-lobe wheel"><figcaption><b>1</b> Laser-cut MDF wheel + hub</figcaption></figure>
+            <figure><img class="photo" src="../images/frame-and-motors.jpg" alt="Aluminium T-frame with both motors" style="object-position: 50% 30%"><figcaption><b>2</b> Aluminium T-frame + motors</figcaption></figure>
+            <figure><img class="photo" src="../images/deck-uno-l298n.jpg" alt="Arduino Uno and L298N on the MDF deck" style="object-position: 50% 55%"><figcaption><b>3</b> Deck: Uno + L298N</figcaption></figure>
+            <figure><img class="photo" src="../images/wiring-top.jpg" alt="Wiring along the spine, top view"><figcaption><b>4</b> Wiring along the spine</figcaption></figure>
+            <figure><img class="photo" src="../images/hc05-module.jpg" alt="HC-05 Bluetooth module" style="object-position: 50% 40%"><figcaption><b>5</b> HC-05 wired to the Uno</figcaption></figure>
+            <figure><img class="photo" src="../images/robot-front.jpg" alt="The finished robot from the front" style="object-position: 50% 40%"><figcaption><b>6</b> Final assembly</figcaption></figure>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============================== column 3 -->
+      <div class="col">
+        <section class="block">
+          <h2>Key specifications</h2>
+          <table class="specs">
+            <tbody>
+              <tr><td>Drive wheels</td><td>2 × tri-lobe (3 hooked lobes), laser-cut MDF</td></tr>
+              <tr><td>Wheel hub</td><td>MDF disc, D-bore, 4 bolts; 3 clamp bolts</td></tr>
+              <tr><td>Frame</td><td>Aluminium sections, bolted T-layout, gussets</td></tr>
+              <tr><td>Rear support</td><td>2 rubber-tyred wheels on a steel axle</td></tr>
+              <tr><td>Drive</td><td>2 × geared DC motor, one per wheel</td></tr>
+              <tr><td>Controller</td><td>Arduino Uno (ATmega328P)</td></tr>
+              <tr><td>Motor driver</td><td>L298N dual H-bridge</td></tr>
+              <tr><td>Wireless</td><td>HC-05 Bluetooth serial, 9600 baud</td></tr>
+              <tr><td>Power</td><td>Battery pack + rocker switch</td></tr>
+              <tr><td>Not yet measured</td><td><span class="pill">To measure</span> wheel span, motor rating, battery voltage, mass, highest step</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="block">
+          <h2>Control logic (implemented)</h2>
+          <table class="logic">
+            <thead><tr><th>Key</th><th>Action</th><th>Left</th><th>Right</th></tr></thead>
+            <tbody>
+              <tr><td>F</td><td>Forward / climb</td><td class="pos">+v</td><td class="pos">+v</td></tr>
+              <tr><td>B</td><td>Reverse</td><td class="neg">−v</td><td class="neg">−v</td></tr>
+              <tr><td>L</td><td>Spin left</td><td class="neg">−0.7v</td><td class="pos">+0.7v</td></tr>
+              <tr><td>R</td><td>Spin right</td><td class="pos">+0.7v</td><td class="neg">−0.7v</td></tr>
+              <tr><td>S</td><td>Stop</td><td>0</td><td>0</td></tr>
+              <tr><td>0–9</td><td>Store speed</td><td colspan="2">PWM 100 … 235 (steps of 15)</td></tr>
+              <tr><td>q</td><td>Store full speed</td><td colspan="2">PWM 255</td></tr>
+            </tbody>
+          </table>
+          <p class="small" style="margin-top:0.1in">v = stored PWM (200 at power-on). Speed keys only store the value; it is used from the next direction key. <strong>Fail-safe:</strong> no command for more than 1&nbsp;s stops both motors.</p>
+        </section>
+
+        <section class="block">
+          <h2>Electronics</h2>
+          <svg class="block-diagram" viewBox="0 -4 820 268" role="img" aria-label="Signal and power flow: phone to HC-05 to Arduino Uno to L298N to the two gear motors; battery through the rocker switch to the L298N.">
+  <defs><marker id="arrow-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2448d6"/></marker>
+  <marker id="arrow-power" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ff5b14"/></marker></defs>
+  <g class="bd-edges">
+    <path d="M128 62 H160" class="bd-radio" marker-end="url(#arrow-signal)"/>
+    <path d="M292 62 H324" class="bd-signal" marker-end="url(#arrow-signal)"/>
+    <path d="M456 62 H488" class="bd-signal" marker-end="url(#arrow-signal)"/>
+    <path d="M620 50 C640 50 640 22 668 22" class="bd-power" marker-end="url(#arrow-power)"/>
+    <path d="M620 74 C640 74 640 104 668 104" class="bd-power" marker-end="url(#arrow-power)"/>
+    <path d="M292 232 H324" class="bd-power" marker-end="url(#arrow-power)"/>
+    <path d="M456 232 H554 V98" class="bd-power" marker-end="url(#arrow-power)"/>
+    <path d="M390 204 V100" class="bd-unsure"/>
+  </g>
+  <g class="bd-labels">
+    <text x="144" y="24" text-anchor="middle">BT</text>
+    <text x="314" y="24" text-anchor="middle">D2/D3</text>
+    <text x="478" y="24" text-anchor="middle">IN/EN</text>
+    <text x="404" y="160">logic supply?</text>
+  </g>
+  <g class="bd-nodes">
+    <rect x="8" y="34" width="120" height="56" rx="12"/><text x="68" y="58" text-anchor="middle">Phone</text><text class="sub" x="68" y="78" text-anchor="middle">RC app</text>
+    <rect x="172" y="34" width="120" height="56" rx="12"/><text x="232" y="58" text-anchor="middle">HC-05</text><text class="sub" x="232" y="78" text-anchor="middle">Bluetooth</text>
+    <rect x="336" y="34" width="120" height="56" rx="12" class="hot"/><text x="396" y="58" text-anchor="middle">Uno</text><text class="sub sub-hot" x="396" y="78" text-anchor="middle">ATmega328P</text>
+    <rect x="500" y="34" width="120" height="56" rx="12"/><text x="560" y="58" text-anchor="middle">L298N</text><text class="sub" x="560" y="78" text-anchor="middle">H-bridge</text>
+    <rect x="680" y="0" width="132" height="46" rx="12"/><text x="746" y="29" text-anchor="middle">Motor L</text>
+    <rect x="680" y="82" width="132" height="46" rx="12"/><text x="746" y="111" text-anchor="middle">Motor R</text>
+    <rect x="172" y="204" width="120" height="56" rx="12"/><text x="232" y="228" text-anchor="middle">Battery</text><text class="sub" x="232" y="248" text-anchor="middle">on spine</text>
+    <rect x="336" y="204" width="120" height="56" rx="12"/><text x="396" y="228" text-anchor="middle">Rocker</text><text class="sub" x="396" y="248" text-anchor="middle">ON / OFF</text>
+  </g>
+</svg>
+          <ul>
+            <li><strong>Arduino Uno</strong> [5]: runs the command logic (<code>arduino/StairClimberBT</code>)</li>
+            <li><strong>HC-05</strong>: TXD → D2, RXD ← D3 through a 1&nbsp;kΩ / 2&nbsp;kΩ divider (SoftwareSerial)</li>
+            <li><strong>L298N</strong>: left ENA D9, IN1 D8, IN2 D7; right ENB D10, IN3 D12, IN4 D11. ENA/ENB jumpers removed; drops about 2–3&nbsp;V at 1&nbsp;A [4]</li>
+            <li><strong>Power</strong>: battery → rocker switch → L298N, with a common ground to the Uno</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ============================== column 4 -->
+      <div class="col">
+        <section class="block block--lead">
+          <h2>Status</h2>
+          <div class="inner">
+            <ul class="status-list">
+              <li class="done"><strong>Build complete:</strong> MDF tri-lobe wheels, aluminium T-frame, both gear motors, electronics deck.</li>
+              <li class="done"><strong>Bluetooth drive working:</strong> phone app control with the 1&nbsp;s fail-safe.</li>
+              <li class="now"><strong>Stair trials in progress:</strong> motor-speed tuning.</li>
+            </ul>
+            <p class="results"><strong>Results:</strong> no measured results are claimed yet.</p>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>Future scope</h2>
+          <ul>
+            <li><strong>Performance measurement:</strong> highest step climbed, successes in 10 tries per step height, time per step, payload limit and battery run time.</li>
+            <li><strong>Tilt warning:</strong> MPU-6050 sensing before the robot tips backwards.</li>
+            <li><strong>Hardware:</strong> rubber grip strip on the lobe edges; lighter, stiffer acrylic or plywood wheels; an electronics enclosure; CAD updated to as-built.</li>
+          </ul>
+        </section>
+
+        <section class="block">
+          <h2>Safety</h2>
+          <ul>
+            <li>Test on stairs with a <strong>spotter below the robot</strong>: it can tip backwards mid-vault.</li>
+            <li>Switch off at the rocker before touching the wheels; check the L298N heatsink and all bolts after each session.</li>
+          </ul>
+        </section>
+
+        <section class="block">
+          <h2>Live site and docs</h2>
+          <div class="qr-row">
+            <svg viewBox="0 0 37 37" class="qr"><path fill="#fffdf8" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#1c1a16" d="M2 2.5h7m3 0h3m5 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m4 0h2m2 0h1m1 0h2m7 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m2 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h7m3 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h4m4 0h1m3 0h2m2 0h1m-25 1h1m1 0h5m2 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h3m1 0h5m-29 1h2m3 0h5m1 0h1m2 0h2m1 0h2m1 0h2m2 0h2m1 0h2m1 0h1m-32 1h1m1 0h2m1 0h2m3 0h6m3 0h3m1 0h3m1 0h1m1 0h2m-32 1h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m6 0h3m1 0h3m1 0h3m-30 1h3m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m4 0h3m2 0h3m1 0h1m-32 1h2m2 0h2m1 0h1m1 0h3m7 0h3m1 0h1m2 0h1m4 0h2m-32 1h1m1 0h6m1 0h3m1 0h2m5 0h2m2 0h2m3 0h2m-32 1h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2m1 0h2m1 0h1m2 0h7m-31 1h1m4 0h2m1 0h2m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h3m2 0h1m-31 1h2m4 0h1m1 0h1m1 0h1m3 0h1m2 0h5m2 0h2m1 0h4m-33 1h2m4 0h1m1 0h1m2 0h1m2 0h5m6 0h4m1 0h2m-32 1h2m1 0h3m1 0h1m1 0h1m4 0h3m1 0h1m1 0h12m-32 1h1m1 0h1m1 0h1m1 0h1m6 0h5m4 0h1m1 0h2m1 0h3m2 0h1m-33 1h3m1 0h1m4 0h1m2 0h3m1 0h1m1 0h4m1 0h1m1 0h2m2 0h2m1 0h1m-33 1h1m2 0h4m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2m2 0h8m-32 1h1m1 0h1m4 0h4m1 0h1m3 0h1m3 0h2m4 0h1m1 0h3m-31 1h1m3 0h5m4 0h2m2 0h3m2 0h1m1 0h5m2 0h2m-25 1h4m4 0h5m2 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h1m1 0h1m2 0h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m1 0h3m1 0h3m2 0h3m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h6m1 0h3m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m4 0h2m4 0h2m-28 1h1m5 0h1m6 0h1m7 0h3m4 0h1m1 0h1m-31 1h7m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h6m3 0h1"/></svg>
+            <div>
+              <p>Scan for the interactive climbing simulator, drive console, build log and firmware.</p>
+              <p class="url">nishantpandure43-tech.github.io/<br>stair-climber-robot</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>References</h2>
+          <ol class="refs">
+            <li>R. W. Forsyth, J. P. Forsyth. <em>Amphibious star-wheeled vehicle.</em> US Patent 3,348,518, 1967.</li>
+            <li>S. D. Herbert, A. Drenner, N. Papanikolopoulos. <em>Loper: A quadruped-hybrid stair climbing robot.</em> Proc. IEEE ICRA, 2008.</li>
+            <li>V. Mostyn et al. <em>The synthesis of a segmented stair-climbing wheel.</em> Int. J. Adv. Robotic Systems 15(1), 2018.</li>
+            <li>STMicroelectronics. <em>L298 dual full-bridge driver</em>, datasheet.</li>
+            <li>Arduino. <em>Arduino Uno Rev3</em>, hardware documentation, docs.arduino.cc.</li>
+          </ol>
+          <p class="credits">Photos, CAD screenshots and reference firmware: Group 23 Stair Climber project, first documented by @sudarshanasane (sudarshanasane.github.io/stairclimber). Poster and website: Nishant Pandure (github.com/nishantpandure43-tech).</p>
+        </section>
+      </div>
+    </main>
+  </article>
+
+  <script>
+    (function () {
+      var poster = document.getElementById("poster");
+      if (location.search.indexOf("bare") !== -1) {
+        document.body.classList.add("bare");
+        return;
+      }
+      function fit() {
+        var width = 36 * 96;
+        var scale = window.innerWidth >= width ? 1 : (window.innerWidth - 24) / width;
+        poster.style.setProperty("--fit", String(scale));
+      }
+      window.addEventListener("resize", fit);
+      fit();
+    })();
+  </script>
+</body>
+</html>
