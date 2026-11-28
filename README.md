@@ -62,6 +62,6 @@ then open http://localhost:8000/docs/ in a browser.
 
 ## Team and credits
 
-- **Group 17 · Makerspace.** Team members and project guide: to be added.
+- **Group 23 · Makerspace.** Team members and project guide: to be added.
 - Documentation site redesigned and maintained by Nishant Pandure ([@nishantpandure43-tech](https://github.com/nishantpandure43-tech)).
-- The photographs, CAD screenshots and reference firmware come from the Group 17 Stair Climber project, first documented by [@sudarshanasane](https://github.com/sudarshanasane) at https://sudarshanasane.github.io/stairclimber/.
+- The photographs, CAD screenshots and reference firmware come from the Group 23 Stair Climber project, first documented by [@sudarshanasane](https://github.com/sudarshanasane) at https://sudarshanasane.github.io/stairclimber/.

@@ -22,7 +22,7 @@
  *   Remove the ENA/ENB jumpers on the L298N board and share GND between
  *   the battery, the L298N and the Uno.
  *
- * Reorganised from the Group 17 reference sketch
+ * Reorganised from the Group 23 reference sketch
  * (github.com/sudarshanasane/stairclimber). Pins, commands, speed table
  * and the 1 s fail-safe are unchanged. If the robot runs different code,
  * replace this file with the sketch that is actually flashed.
