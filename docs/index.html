@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stair Climber · tri-lobe wheel robot</title>
+  <meta name="description" content="Stair Climber: a phone-controlled robot that climbs steps on two laser-cut, hooked tri-lobe wheels. Arduino Uno, L298N driver, HC-05 Bluetooth, two geared DC motors.">
+  <meta name="theme-color" content="#1c1a16">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stair Climber · tri-lobe wheel robot">
+  <meta property="og:description" content="Two hooked wheels, two motors, one phone over Bluetooth. Build log, climbing simulator, drive console and firmware.">
+  <meta property="og:image" content="https://nishantpandure43-tech.github.io/stair-climber-robot/images/social-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      var theme = null;
+      try { theme = localStorage.getItem("scr-theme"); } catch (error) { theme = null; }
+      if (theme !== "paper" && theme !== "night") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper";
+      }
+      root.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles/main.css">
+  <script defer src="scripts/climb-sim.js"></script>
+  <script defer src="scripts/drive-console.js"></script>
+  <script defer src="scripts/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand brand--compact" href="#overview" aria-label="Stair Climber home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M28.50 16.00 Q25.16 8.84 18.12 12.32 Q15.39 11.04 9.75 5.17 Q5.22 11.65 11.75 16.00 Q12.01 19.01 9.75 26.83 Q17.62 27.51 18.12 19.68 Q20.60 17.95 28.50 16.00Z"/></svg>
+      <span class="brand-name">Stair Climber</span>
+    </a>
+    <button class="menu-button" id="menu-button" type="button" aria-controls="rail" aria-expanded="false">
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="menu-label">Menu</span>
+    </button>
+  </header>
+
+  <div class="app">
+    <aside class="rail" id="rail" aria-label="Site navigation">
+      <a class="brand" href="#overview">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M28.50 16.00 Q25.16 8.84 18.12 12.32 Q15.39 11.04 9.75 5.17 Q5.22 11.65 11.75 16.00 Q12.01 19.01 9.75 26.83 Q17.62 27.51 18.12 19.68 Q20.60 17.95 28.50 16.00Z"/></svg>
+        <span>
+          <span class="brand-name">Stair Climber</span>
+          <span class="brand-sub">Tri-lobe wheel robot</span>
+        </span>
+      </a>
+
+      <nav class="rail-nav" aria-label="Sections">
+        <a class="rail-link" href="#overview" data-view-link="overview">
+          <span class="rail-index">01</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/></svg>
+          <span class="rail-label">Overview</span>
+        </a>
+        <a class="rail-link" href="#mechanism" data-view-link="mechanism">
+          <span class="rail-index">02</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M18.20 10.00 Q16.01 5.30 11.39 7.59 Q9.60 6.74 5.90 2.90 Q2.93 7.14 7.21 10.00 Q7.38 11.97 5.90 17.10 Q11.06 17.55 11.39 12.41 Q13.02 11.28 18.20 10.00Z"/></svg>
+          <span class="rail-label">How it climbs</span>
+        </a>
+        <a class="rail-link" href="#build" data-view-link="build">
+          <span class="rail-index">03</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3a3.6 3.6 0 0 0-3.4 4.8L3.3 14.6l2.1 2.1 6.8-6.8A3.6 3.6 0 0 0 17 6.5l-2.2 2.2-2.4-.6-.6-2.4z"/></svg>
+          <span class="rail-label">Build log</span>
+        </a>
+        <a class="rail-link" href="#electronics" data-view-link="electronics">
+          <span class="rail-index">04</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="1.5"/><path d="M8 2.5V5M12 2.5V5M8 15v2.5M12 15v2.5M2.5 8H5M2.5 12H5M15 8h2.5M15 12h2.5"/></svg>
+          <span class="rail-label">Electronics</span>
+        </a>
+        <a class="rail-link" href="#console" data-view-link="console">
+          <span class="rail-index">05</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 2.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z"/></svg>
+          <span class="rail-label">Drive console</span>
+        </a>
+        <a class="rail-link" href="#firmware" data-view-link="firmware">
+          <span class="rail-index">06</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4M11.2 4.5 8.8 15.5"/></svg>
+          <span class="rail-label">Firmware</span>
+        </a>
+        <a class="rail-link" href="#specs" data-view-link="specs">
+          <span class="rail-index">07</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5.5H17M7.5 10H17M7.5 14.5H17M3.2 5.5h1M3.2 10h1M3.2 14.5h1"/></svg>
+          <span class="rail-label">Specs &amp; parts</span>
+        </a>
+        <a class="rail-link" href="#team" data-view-link="team">
+          <span class="rail-index">08</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="7" r="2.6"/><path d="M2.5 16.5c.6-2.9 2.6-4.4 5-4.4s4.4 1.5 5 4.4"/><circle cx="14.2" cy="7.6" r="2"/><path d="M13.4 12.2c2.1 0 3.6 1.3 4.2 3.8"/></svg>
+          <span class="rail-label">Team &amp; credits</span>
+        </a>
+      </nav>
+
+      <div class="rail-foot">
+        <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false">
+          <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
+          <span class="theme-switch-label">Night mode</span>
+        </button>
+        <a class="rail-repo" href="https://github.com/nishantpandure43-tech/stair-climber-robot">Source on GitHub ↗</a>
+        <p class="rail-note">Group 17 · Makerspace project</p>
+      </div>
+    </aside>
+    <div class="rail-scrim" id="rail-scrim" hidden></div>
+
+    <main class="stage" id="main" tabindex="-1">
+
+      <!-- ============================================================ 01 OVERVIEW -->
+      <section class="view" id="overview" data-view data-title="Overview" aria-labelledby="overview-title">
+        <div class="hero card">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-index">01</span> Group 17 · Makerspace project</p>
+            <h1 id="overview-title">Stair Climber</h1>
+            <p class="hero-tagline">A phone-driven robot that walks up steps on two hooked, three-lobed wheels.</p>
+            <p class="lead">Round wheels give up at the first riser. This build replaces them with two laser-cut MDF wheels that have three hooked lobes each: a lobe catches the step, the wheel vaults over it, and the robot ends up one step higher. No tracks, no legs, no sensors.</p>
+            <div class="hero-actions">
+              <a class="button button--primary" href="#mechanism">Watch it climb</a>
+              <a class="button" href="#console">Drive it in the browser</a>
+            </div>
+          </div>
+          <figure class="hero-photo">
+            <a class="zoom" href="images/robot-front.jpg" data-caption="Finished prototype from the front: both tri-lobe wheels, the gear motors on the cross-bar, the electronics deck and the rear wheels.">
+              <img src="images/thumbs/robot-front.jpg" width="480" height="640" alt="The stair climber robot seen from the front, with two tall MDF wheels on either side of an aluminium frame and the electronics deck in the middle.">
+            </a>
+            <figcaption>Prototype, front view</figcaption>
+          </figure>
+        </div>
+
+        <ul class="stat-strip" aria-label="Key numbers">
+          <li class="stat"><span class="stat-value">2</span><span class="stat-label">geared DC motors, one per wheel</span></li>
+          <li class="stat"><span class="stat-value">3</span><span class="stat-label">hooked lobes on every wheel</span></li>
+          <li class="stat"><span class="stat-value">9600</span><span class="stat-label">baud Bluetooth link through the HC-05</span></li>
+          <li class="stat"><span class="stat-value">1&nbsp;s</span><span class="stat-label">of radio silence and both wheels stop</span></li>
+        </ul>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <p class="card-kicker">The problem</p>
+            <h3>One riser is enough</h3>
+            <p>A single step stops a trolley, a wheelchair or a small wheeled robot. In homes, hospitals and railway stations, loads still go upstairs by hand.</p>
+          </article>
+          <article class="card">
+            <p class="card-kicker">The idea</p>
+            <h3>Let the wheel's outline climb</h3>
+            <p>A hooked tri-lobe wheel needs no sensors, legs or tracks, only one motor per side. It can be laser-cut, bolted on and replaced in a college workshop.</p>
+          </article>
+          <article class="card card--ink">
+            <p class="card-kicker">The question</p>
+            <h3>Will it climb real stairs?</h3>
+            <p>Can a two-motor robot on laser-cut tri-lobe wheels, driven from a phone, climb ordinary indoor steps reliably?</p>
+          </article>
+        </div>
+
+        <article class="card progress-card">
+          <div class="card-head">
+            <h3>Build progress</h3>
+            <span class="pill pill--wait">Stair trials in progress</span>
+          </div>
+          <div class="meter" role="img" aria-label="5 of 7 milestones complete"><span style="--value: 71%"></span></div>
+          <p class="meter-caption"><strong>5 of 7</strong> milestones complete</p>
+          <ol class="milestones">
+            <li class="is-done">Wheel and chassis modelled in SolidWorks</li>
+            <li class="is-done">Tri-lobe wheels and hub discs laser-cut in MDF</li>
+            <li class="is-done">Aluminium T-frame built with both motors fitted</li>
+            <li class="is-done">Electronics deck wired: Uno, L298N, HC-05, switch, battery</li>
+            <li class="is-done">Driving from a phone over Bluetooth</li>
+            <li class="is-active">Stair trials and motor-speed tuning</li>
+            <li>Test results recorded: step height, payload, battery life</li>
+          </ol>
+        </article>
+
+        <nav class="pager" aria-label="Next section">
+          <a class="pager-next" href="#mechanism"><small>Next</small><strong>How it climbs →</strong></a>
+        </nav>
+      </section>
+
+      <!-- ============================================================ 02 MECHANISM -->
+      <section class="view" id="mechanism" data-view data-title="How it climbs" aria-labelledby="mechanism-title">
+        <header class="view-head">
+          <p class="eyebrow"><span class="eyebrow-index">02</span> Mechanism</p>
+          <h2 id="mechanism-title">One lobe hooks, the wheel vaults</h2>
+          <p class="lead">Each wheel is a flat MDF plate with three hooked lobes. At a step, the lobe in contact becomes a pivot and the motor swings the whole wheel over it. Press play, scrub through the climb, or change the step height.</p>
+        </header>
+
+        <div class="card sim-card" id="climb-sim">
+          <div class="sim-toolbar">
+            <button class="button button--primary" type="button" data-sim="play" aria-pressed="false">Play</button>
+            <button class="button" type="button" data-sim="restart">Restart</button>
+            <button class="button" type="button" data-sim="next">Next touchdown</button>
+            <div class="segmented" role="group" aria-label="Playback speed">
+              <button type="button" data-sim-speed="0.5" aria-pressed="false">0.5×</button>
+              <button type="button" data-sim-speed="1" aria-pressed="true">1×</button>
+              <button type="button" data-sim-speed="2" aria-pressed="false">2×</button>
+            </div>
+          </div>
+          <div class="sim-viewport">
+            <svg id="sim-svg" viewBox="-4 -5 18 5.6" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="sim-svg-title sim-svg-desc">
+              <title id="sim-svg-title">Side view of a tri-lobe wheel climbing three steps</title>
+              <desc id="sim-svg-desc">An animated side view. The wheel pivots about one lobe tip at a time; each time the next lobe touches the stairs it becomes the new pivot, so the axle rises one step per vault while the spine drags the rear wheel behind.</desc>
+            </svg>
+          </div>
+          <label class="sim-scrub">
+            <span class="visually-hidden">Animation position</span>
+            <input type="range" id="sim-scrub" min="0" max="1000" value="0">
+          </label>
+          <div class="sim-controls">
+            <label class="field" for="sim-riser">
+              <span class="field-label">Riser height <output id="sim-riser-out" for="sim-riser">0.90 R</output></span>
+              <input type="range" id="sim-riser" min="0.5" max="1.5" step="0.05" value="0.9">
+            </label>
+            <label class="check"><input type="checkbox" id="sim-trail" checked> <span>Trace the axle path</span></label>
+          </div>
+          <dl class="readouts" aria-live="off">
+            <div><dt>Phase</dt><dd id="sim-phase">Roll</dd></div>
+            <div><dt>Pivot</dt><dd id="sim-pivot">Lobe tip on the floor</dd></div>
+            <div><dt>Steps climbed</dt><dd id="sim-steps">0 / 3</dd></div>
+            <div><dt>Axle height</dt><dd id="sim-height">0.50 R</dd></div>
+          </dl>
+          <p class="note">Idealised model: only the lobe tips touch the stairs and they never slip. R is the distance from the axle to a lobe tip; treads are drawn 1.65 × the riser, like ordinary stairs. The real wheel span and the highest step the robot can take are still to be measured.</p>
+        </div>
+
+        <ol class="phase-list" id="phase-list">
+          <li class="phase-card" data-phase="roll">
+            <span class="phase-num">1</span>
+            <h3>Roll</h3>
+            <p>On a flat floor the wheel tips from lobe to lobe, so the axle bobs up and down as it moves.</p>
+          </li>
+          <li class="phase-card" data-phase="hook">
+            <span class="phase-num">2</span>
+            <h3>Hook</h3>
+            <p>A lobe reaches the step. Its concave edge seats over the nose instead of skidding off it.</p>
+          </li>
+          <li class="phase-card" data-phase="vault">
+            <span class="phase-num">3</span>
+            <h3>Vault</h3>
+            <p>The motor keeps turning. The wheel swings about the hooked lobe and lifts the axle, and with it the front of the robot.</p>
+          </li>
+          <li class="phase-card" data-phase="land">
+            <span class="phase-num">4</span>
+            <h3>Land</h3>
+            <p>The next lobe touches down on the tread. The spine drags the rear wheels up behind, and the cycle starts again.</p>
+          </li>
+        </ol>
+
+        <div class="grid grid--2">
+          <article class="card">
+            <p class="card-kicker">Steering</p>
+            <h3>No steering parts at all</h3>
+            <p>Each wheel has its own gear motor on its own L298N channel. Both forward: drive or climb. Opposite directions: the robot spins on the spot (differential steering) at 70&nbsp;% of the drive speed.</p>
+          </article>
+          <article class="card">
+            <p class="card-kicker">Stability</p>
+            <h3>Why the long tail</h3>
+            <p>The aluminium spine and two rear wheels keep the centre of gravity ahead of the rear contact point, so the robot doesn't flip backwards while a wheel is vaulting. A spotter still stands below it during tests.</p>
+          </article>
+        </div>
+
+        <h3 class="section-title">Why not tracks or legs?</h3>
+        <div class="grid grid--4 compare">
+          <article class="card compare-card">
+            <h4>Round wheels</h4>
+            <ul class="pros-cons">
+              <li class="pro">Simplest option; smooth and efficient on flat floors</li>
+              <li class="con">Needs a wheel far larger than the step to get over it</li>
+            </ul>
+          </article>
+          <article class="card compare-card">
+            <h4>Tracks</h4>
+            <ul class="pros-cons">
+              <li class="pro">Very stable on stairs, with plenty of grip</li>
+              <li class="con">Heavy, costly and full of parts; tracks wear and can come off</li>
+            </ul>
+          </article>
+          <article class="card compare-card">
+            <h4>Legs</h4>
+            <ul class="pros-cons">
+              <li class="pro">Can handle almost any terrain</li>
+              <li class="con">Many actuators and sensors, and complex control</li>
+            </ul>
+          </article>
+          <article class="card compare-card is-chosen">
+            <span class="pill pill--accent">Our pick</span>
+            <h4>Tri-lobe wheels</h4>
+            <ul class="pros-cons">
+              <li class="pro">Climbing comes from the outline alone; one motor per wheel; cheap and quick to laser-cut and replace</li>
+              <li class="con">Bumpy on flat floors, needs high motor torque, and works best when the step suits the wheel size</li>
+            </ul>
+          </article>
+        </div>
+
+        <nav class="pager" aria-label="Previous and next section">
+          <a class="pager-prev" href="#overview"><small>Previous</small><strong>← Overview</strong></a>
+          <a class="pager-next" href="#build"><small>Next</small><strong>Build log →</strong></a>
+        </nav>
+      </section>
+
+      <!-- ============================================================ 03 BUILD -->
+      <section class="view" id="build" data-view data-title="Build log" aria-labelledby="build-title">
+        <header class="view-head">
+          <p class="eyebrow"><span class="eyebrow-index">03</span> Build log</p>
+          <h2 id="build-title">From sketch to stairs in six stages</h2>
+          <p class="lead">Pick a stage to see what was done. All photos are from the real build; click one to enlarge it.</p>
+        </header>
+
+        <div class="card stepper" id="build-stepper">
+          <div class="stepper-tabs" role="tablist" aria-label="Build stages">
+            <button class="stepper-tab" type="button" role="tab" id="stage-tab-1" aria-controls="stage-1" aria-selected="true"><span class="stepper-num">1</span><span class="stepper-name">Wheel CAD</span></button>
+            <button class="stepper-tab" type="button" role="tab" id="stage-tab-2" aria-controls="stage-2" aria-selected="false"><span class="stepper-num">2</span><span class="stepper-name">Chassis CAD</span></button>
+            <button class="stepper-tab" type="button" role="tab" id="stage-tab-3" aria-controls="stage-3" aria-selected="false"><span class="stepper-num">3</span><span class="stepper-name">Laser cutting</span></button>
+            <button class="stepper-tab" type="button" role="tab" id="stage-tab-4" aria-controls="stage-4" aria-selected="false"><span class="stepper-num">4</span><span class="stepper-name">Frame &amp; motors</span></button>
+            <button class="stepper-tab" type="button" role="tab" id="stage-tab-5" aria-controls="stage-5" aria-selected="false"><span class="stepper-num">5</span><span class="stepper-name">Electronics</span></button>
+            <button class="stepper-tab" type="button" role="tab" id="stage-tab-6" aria-controls="stage-6" aria-selected="false"><span class="stepper-num">6</span><span class="stepper-name">Assembly</span></button>
+          </div>
+
+          <div class="stepper-panel" role="tabpanel" id="stage-1" aria-labelledby="stage-tab-1">
+            <figure class="stepper-photo">
+              <a class="zoom" href="images/cad-wheel.jpg" data-caption="The wheel part in SolidWorks: one closed sketch, one extrusion.">
+                <img src="images/thumbs/cad-wheel.jpg" width="640" height="397" alt="SolidWorks screenshot of the tri-lobe wheel part with three hooked lobes around a central hole." loading="lazy">
+              </a>
+            </figure>
+            <div class="stepper-copy">
+              <p class="card-kicker">Stage 1 of 6 · CAD</p>
+              <h3>Wheel profile in SolidWorks</h3>
+              <p>The three hooked lobes and the central hub hole were drawn as one closed sketch and extruded once. The outline can be edited in one place and exported straight to the laser cutter.</p>
+              <ul class="tags"><li>SolidWorks part</li><li>Single sketch</li><li>One extrusion</li></ul>
+            </div>
+          </div>
+
+          <div class="stepper-panel" role="tabpanel" id="stage-2" aria-labelledby="stage-tab-2">
+            <figure class="stepper-photo">
+              <a class="zoom" href="images/cad-chassis.jpg" data-caption="Chassis assembly in SolidWorks: cross-bar with both motors, central spine and rear axle.">
+                <img src="images/thumbs/cad-chassis.jpg" width="480" height="640" alt="Photo of a screen showing the SolidWorks chassis assembly: a cross-bar with two motors, a long spine and a rear axle with two wheels." loading="lazy">
+              </a>
+            </figure>
+            <div class="stepper-copy">
+              <p class="card-kicker">Stage 2 of 6 · CAD</p>
+              <h3>Chassis layout</h3>
+              <p>A T-shaped frame: a cross-bar holding both motors in end brackets, a long spine, and a rear axle with two small wheels. Modelling it first settled the motor positions and overall proportions before any metal was cut.</p>
+              <ul class="tags"><li>SolidWorks assembly</li><li>Motor placement</li><li>Proportions</li></ul>
+            </div>
+          </div>
+
+          <div class="stepper-panel" role="tabpanel" id="stage-3" aria-labelledby="stage-tab-3">
+            <figure class="stepper-photo">
+              <a class="zoom" href="images/wheel-laser-cut.jpg" data-caption="A laser-cut MDF wheel with its hub disc and the three clamping bolts.">
+                <img src="images/thumbs/wheel-laser-cut.jpg" width="482" height="640" alt="A laser-cut MDF tri-lobe wheel lying on a table, with a small hub disc at the centre and three bolts near the lobes." loading="lazy">
+              </a>
+            </figure>
+            <div class="stepper-copy">
+              <p class="card-kicker">Stage 3 of 6 · Fabrication</p>
+              <h3>Laser-cut wheels</h3>
+              <p>The profile was cut from MDF board. A small MDF hub disc with a D-shaped bore and four bolt holes locks each wheel to its motor shaft, and three bolts near the lobes clamp the stack together.</p>
+              <ul class="tags"><li>Laser cutting</li><li>MDF</li><li>D-bore hub</li></ul>
+            </div>
+          </div>
+
+          <div class="stepper-panel" role="tabpanel" id="stage-4" aria-labelledby="stage-tab-4">
+            <figure class="stepper-photo">
+              <a class="zoom" href="images/frame-and-motors.jpg" data-caption="Bare aluminium T-frame with both gear motors fitted, before the wheels and electronics went on.">
+                <img src="images/thumbs/frame-and-motors.jpg" width="482" height="640" alt="An aluminium T-shaped frame on a wooden table, with two gear motors in the cross-bar and a spine leading back to two small rear wheels." loading="lazy">
+              </a>
+            </figure>
+            <div class="stepper-copy">
+              <p class="card-kicker">Stage 4 of 6 · Fabrication</p>
+              <h3>Frame and motors</h3>
+              <p>Aluminium sections bolted together with L-brackets, corner gussets and a T-plate where the spine meets the cross-bar. The two gear motors sit in the cross-bar's end brackets; the rear axle carries two rubber-tyred wheels.</p>
+              <ul class="tags"><li>Aluminium sections</li><li>Bolted joints</li><li>Gear motors</li></ul>
+            </div>
+          </div>
+
+          <div class="stepper-panel" role="tabpanel" id="stage-5" aria-labelledby="stage-tab-5">
+            <figure class="stepper-photo">
+              <a class="zoom" href="images/deck-uno-l298n.jpg" data-caption="Arduino Uno and L298N driver on the MDF electronics deck.">
+                <img src="images/thumbs/deck-uno-l298n.jpg" width="482" height="640" alt="An Arduino Uno and a red L298N motor driver board mounted on an MDF plate, with jumper wires connected." loading="lazy">
+              </a>
+            </figure>
+            <div class="stepper-copy">
+              <p class="card-kicker">Stage 5 of 6 · Electronics</p>
+              <h3>Electronics deck</h3>
+              <p>An MDF plate bolted to the spine carries the Arduino Uno and the L298N. The HC-05 module, the battery pack and a red rocker switch are cable-tied to the spine.</p>
+              <ul class="tags"><li>Arduino Uno</li><li>L298N</li><li>HC-05</li></ul>
+            </div>
+          </div>
+
+          <div class="stepper-panel" role="tabpanel" id="stage-6" aria-labelledby="stage-tab-6">
+            <figure class="stepper-photo">
+              <a class="zoom" href="images/robot-front.jpg" data-caption="Finished prototype from the front: both tri-lobe wheels, the gear motors on the cross-bar, the electronics deck and the rear wheels.">
+                <img src="images/thumbs/robot-front.jpg" width="480" height="640" alt="The finished stair climber robot seen from the front." loading="lazy">
+              </a>
+            </figure>
+            <div class="stepper-copy">
+              <p class="card-kicker">Stage 6 of 6 · Integration</p>
+              <h3>Assembly and first drive</h3>
+              <p>The wheels were bolted to the motor hubs, the wiring was routed along the spine and tied down, and the robot made its first runs under Bluetooth control from a phone.</p>
+              <ul class="tags"><li>Integration</li><li>Cable routing</li><li>Bluetooth test</li></ul>
+            </div>
+          </div>
+
+          <div class="stepper-nav">
+            <button class="button" type="button" data-stepper="prev">← Previous</button>
+            <span class="stepper-count" id="stepper-count">1 / 6</span>
+            <button class="button" type="button" data-stepper="next">Next →</button>
+          </div>
+        </div>
+
+        <div class="section-row">
+          <h3 class="section-title">Photo wall</h3>
+          <div class="filters" role="group" aria-label="Filter photos" data-filter-group data-filter-target="#photo-wall">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="mechanical" aria-pressed="false">Mechanical</button>
+            <button class="chip" type="button" data-filter="cad" aria-pressed="false">CAD</button>
+            <button class="chip" type="button" data-filter="electronics" aria-pressed="false">Electronics</button>
+          </div>
+        </div>
+        <ul class="photo-wall" id="photo-wall">
+          <li data-category="mechanical">
+            <a class="zoom" href="images/robot-front.jpg" data-caption="Finished prototype from the front: both tri-lobe wheels, the gear motors on the cross-bar, the electronics deck and the rear wheels.">
+              <img src="images/thumbs/robot-front.jpg" width="480" height="640" alt="The finished robot seen from the front." loading="lazy">
+            </a>
+            <p>Finished prototype, front view</p>
+          </li>
+          <li data-category="mechanical">
+            <a class="zoom" href="images/frame-and-motors.jpg" data-caption="Bare aluminium T-frame with both gear motors fitted, before the wheels and electronics went on.">
+              <img src="images/thumbs/frame-and-motors.jpg" width="482" height="640" alt="Aluminium T-frame with two gear motors." loading="lazy">
+            </a>
+            <p>Aluminium T-frame with both motors</p>
+          </li>
+          <li data-category="mechanical">
+            <a class="zoom" href="images/wheel-laser-cut.jpg" data-caption="A laser-cut MDF wheel with its hub disc and the three clamping bolts.">
+              <img src="images/thumbs/wheel-laser-cut.jpg" width="482" height="640" alt="Laser-cut MDF tri-lobe wheel." loading="lazy">
+            </a>
+            <p>Laser-cut MDF wheel and hub disc</p>
+          </li>
+          <li data-category="cad">
+            <a class="zoom" href="images/cad-wheel.jpg" data-caption="The wheel part in SolidWorks: one closed sketch, one extrusion.">
+              <img src="images/thumbs/cad-wheel.jpg" width="640" height="397" alt="SolidWorks model of the tri-lobe wheel." loading="lazy">
+            </a>
+            <p>Wheel part in SolidWorks</p>
+          </li>
+          <li data-category="cad">
+            <a class="zoom" href="images/cad-chassis.jpg" data-caption="Chassis assembly in SolidWorks: cross-bar with both motors, central spine and rear axle.">
+              <img src="images/thumbs/cad-chassis.jpg" width="480" height="640" alt="SolidWorks chassis assembly on a monitor." loading="lazy">
+            </a>
+            <p>Chassis assembly in SolidWorks</p>
+          </li>
+          <li data-category="electronics">
+            <a class="zoom" href="images/deck-uno-l298n.jpg" data-caption="Arduino Uno and L298N driver on the MDF electronics deck.">
+              <img src="images/thumbs/deck-uno-l298n.jpg" width="482" height="640" alt="Arduino Uno and L298N on the electronics deck." loading="lazy">
+            </a>
+            <p>Uno and L298N on the deck</p>
+          </li>
+          <li data-category="electronics">
+            <a class="zoom" href="images/wiring-top.jpg" data-caption="Wiring from above: HC-05, rocker switch, battery pack, Uno and L298N along the spine.">
+              <img src="images/thumbs/wiring-top.jpg" width="482" height="640" alt="Top view of the robot's wiring along the spine." loading="lazy">
+            </a>
+            <p>Wiring along the spine, top view</p>
+          </li>
+          <li data-category="electronics">
+            <a class="zoom" href="images/hc05-module.jpg" data-caption="The HC-05 Bluetooth module with its jumper leads.">
+              <img src="images/thumbs/hc05-module.jpg" width="482" height="640" alt="HC-05 Bluetooth module held by its jumper leads." loading="lazy">
+            </a>
+            <p>HC-05 Bluetooth module</p>
+          </li>
+        </ul>
+
+        <nav class="pager" aria-label="Previous and next section">
+          <a class="pager-prev" href="#mechanism"><small>Previous</small><strong>← How it climbs</strong></a>
+          <a class="pager-next" href="#electronics"><small>Next</small><strong>Electronics →</strong></a>
+        </nav>
+      </section>
+
+      <!-- ============================================================ 04 ELECTRONICS -->
+      <section class="view" id="electronics" data-view data-title="Electronics" aria-labelledby="electronics-title">
+        <header class="view-head">
+          <p class="eyebrow"><span class="eyebrow-index">04</span> Electronics</p>
+          <h2 id="electronics-title">Phone → radio → Uno → H-bridge → wheels</h2>
+          <p class="lead">Every command is a single ASCII character. Select a block in the map to see what it does and how it is wired.</p>
+        </header>
+
+        <div class="card map-card">
+          <div class="map-layout">
+            <div class="map-scroll">
+              <svg class="system-map" id="system-map" viewBox="0 0 860 320" role="group" aria-label="System map. Select a block for details.">
+                <g class="edges">
+                  <path class="edge edge--radio" data-link="phone hc05" d="M130 74 H190"/>
+                  <path class="edge edge--signal" data-link="hc05 uno" d="M310 74 H370"/>
+                  <path class="edge edge--signal" data-link="uno l298n" d="M490 74 H550"/>
+                  <path class="edge edge--power" data-link="l298n motors" d="M670 62 C695 62 695 34 720 34"/>
+                  <path class="edge edge--power" data-link="l298n motors" d="M670 86 C695 86 695 124 720 124"/>
+                  <path class="edge edge--power" data-link="battery switch" d="M310 258 H370"/>
+                  <path class="edge edge--power" data-link="switch l298n" d="M490 258 H610 V102"/>
+                  <path class="edge edge--unsure" data-link="switch uno" d="M430 230 V102"/>
+                </g>
+                <g class="edge-labels" aria-hidden="true">
+                  <text x="160" y="62" text-anchor="middle">radio</text>
+                  <text x="160" y="96" text-anchor="middle">BT SPP</text>
+                  <text x="340" y="62" text-anchor="middle">UART</text>
+                  <text x="340" y="96" text-anchor="middle">D2 / D3</text>
+                  <text x="520" y="62" text-anchor="middle">IN1–4</text>
+                  <text x="520" y="96" text-anchor="middle">ENA/ENB</text>
+                  <text x="340" y="248" text-anchor="middle">+V</text>
+                  <text x="552" y="248" text-anchor="middle">motor supply</text>
+                  <text x="438" y="170">logic supply?</text>
+                </g>
+                <g class="nodes">
+                  <g class="node" data-node="phone" tabindex="0" role="button" aria-label="Phone app">
+                    <rect class="node-shadow" x="14" y="50" width="120" height="56" rx="12"/>
+                    <rect class="node-box" x="10" y="46" width="120" height="56" rx="12"/>
+                    <text x="70" y="70" text-anchor="middle">Phone</text>
+                    <text class="node-sub" x="70" y="88" text-anchor="middle">RC car app</text>
+                  </g>
+                  <g class="node" data-node="hc05" tabindex="0" role="button" aria-label="HC-05 Bluetooth module">
+                    <rect class="node-shadow" x="194" y="50" width="120" height="56" rx="12"/>
+                    <rect class="node-box" x="190" y="46" width="120" height="56" rx="12"/>
+                    <text x="250" y="70" text-anchor="middle">HC-05</text>
+                    <text class="node-sub" x="250" y="88" text-anchor="middle">Bluetooth serial</text>
+                  </g>
+                  <g class="node" data-node="uno" tabindex="0" role="button" aria-label="Arduino Uno">
+                    <rect class="node-shadow" x="374" y="50" width="120" height="56" rx="12"/>
+                    <rect class="node-box" x="370" y="46" width="120" height="56" rx="12"/>
+                    <text x="430" y="70" text-anchor="middle">Arduino Uno</text>
+                    <text class="node-sub" x="430" y="88" text-anchor="middle">ATmega328P</text>
+                  </g>
+                  <g class="node" data-node="l298n" tabindex="0" role="button" aria-label="L298N motor driver">
+                    <rect class="node-shadow" x="554" y="50" width="120" height="56" rx="12"/>
+                    <rect class="node-box" x="550" y="46" width="120" height="56" rx="12"/>
+                    <text x="610" y="70" text-anchor="middle">L298N</text>
+                    <text class="node-sub" x="610" y="88" text-anchor="middle">dual H-bridge</text>
+                  </g>
+                  <g class="node" data-node="motors" tabindex="0" role="button" aria-label="Left and right gear motors">
+                    <rect class="node-shadow" x="724" y="10" width="120" height="52" rx="12"/>
+                    <rect class="node-box" x="720" y="6" width="120" height="52" rx="12"/>
+                    <text x="780" y="28" text-anchor="middle">Motor L</text>
+                    <text class="node-sub" x="780" y="45" text-anchor="middle">geared DC</text>
+                    <rect class="node-shadow" x="724" y="100" width="120" height="52" rx="12"/>
+                    <rect class="node-box" x="720" y="96" width="120" height="52" rx="12"/>
+                    <text x="780" y="118" text-anchor="middle">Motor R</text>
+                    <text class="node-sub" x="780" y="135" text-anchor="middle">geared DC</text>
+                  </g>
+                  <g class="node" data-node="battery" tabindex="0" role="button" aria-label="Battery pack">
+                    <rect class="node-shadow" x="194" y="234" width="120" height="56" rx="12"/>
+                    <rect class="node-box" x="190" y="230" width="120" height="56" rx="12"/>
+                    <text x="250" y="254" text-anchor="middle">Battery</text>
+                    <text class="node-sub" x="250" y="272" text-anchor="middle">pack on spine</text>
+                  </g>
+                  <g class="node" data-node="switch" tabindex="0" role="button" aria-label="Rocker switch">
+                    <rect class="node-shadow" x="374" y="234" width="120" height="56" rx="12"/>
+                    <rect class="node-box" x="370" y="230" width="120" height="56" rx="12"/>
+                    <text x="430" y="254" text-anchor="middle">Rocker</text>
+                    <text class="node-sub" x="430" y="272" text-anchor="middle">ON / OFF</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <aside class="map-info" id="map-info" aria-live="polite">
+              <p class="card-kicker">Selected block</p>
+              <div id="map-info-body"><p>Select a block in the map.</p></div>
+            </aside>
+          </div>
+          <p class="map-legend">
+            <span class="legend legend--signal">Signal</span>
+            <span class="legend legend--radio">Radio link</span>
+            <span class="legend legend--power">Power</span>
+            <span class="legend legend--unsure">Logic supply, route to confirm</span>
+          </p>
+          <div class="node-details" id="node-details">
+            <article data-node-detail="phone">
+              <h3>Phone app</h3>
+              <p>Any "Arduino Bluetooth RC Car" style controller. Each button sends one character: <code>F</code>, <code>B</code>, <code>L</code>, <code>R</code>, <code>S</code>, <code>0</code>–<code>9</code> or <code>q</code>. Most apps repeat the character while a button is held and send <code>S</code> when it is released.</p>
+            </article>
+            <article data-node-detail="hc05">
+              <h3>HC-05 Bluetooth module</h3>
+              <p>Classic Bluetooth serial at the default 9600 baud; pairing PIN 1234 or 0000.</p>
+              <ul><li>TXD → D2</li><li>RXD ← D3 through a 1&nbsp;kΩ / 2&nbsp;kΩ divider (its RX pin expects 3.3&nbsp;V logic)</li><li>VCC → 5&nbsp;V, GND → GND</li></ul>
+            </article>
+            <article data-node-detail="uno">
+              <h3>Arduino Uno</h3>
+              <p>Reads commands through SoftwareSerial on D2/D3, so the USB serial port on D0/D1 stays free for uploads and the serial monitor.</p>
+              <ul><li>Direction outputs: D8, D7 (left) and D12, D11 (right)</li><li>PWM speed outputs: D9 (left) and D10 (right)</li></ul>
+            </article>
+            <article data-node-detail="l298n">
+              <h3>L298N motor driver</h3>
+              <p>Dual H-bridge with one channel per wheel. IN1/IN2 set the left wheel's direction and IN3/IN4 the right; ENA/ENB take PWM for speed.</p>
+              <p>It is a bipolar driver: expect roughly 2–3&nbsp;V lost across it at 1&nbsp;A, and a hot heatsink after long climbs.</p>
+            </article>
+            <article data-node-detail="motors">
+              <h3>Geared DC motors</h3>
+              <p>Two high-torque gear motors in the cross-bar end brackets, one per tri-lobe wheel. Voltage and speed rating are still to be confirmed.</p>
+            </article>
+            <article data-node-detail="battery">
+              <h3>Battery pack</h3>
+              <p>Mounted on the spine. It feeds the L298N through the rocker switch, and the Uno runs from the same pack; the exact logic-supply route is still to be confirmed. Voltage and capacity are still to be confirmed.</p>
+            </article>
+            <article data-node-detail="switch">
+              <h3>Rocker switch</h3>
+              <p>Red ON/OFF rocker on the spine, between the battery and the electronics. Switch off before touching the wheels or the wiring.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="grid grid--2">
+          <article class="card">
+            <h3>Pin map</h3>
+            <div class="table-wrap">
+              <table class="pin-table">
+                <thead><tr><th scope="col">Uno pin</th><th scope="col">Signal</th><th scope="col">Goes to</th><th scope="col">Job</th></tr></thead>
+                <tbody>
+                  <tr><td><code>D2</code></td><td>BT RX</td><td>HC-05 TXD</td><td>Receive commands</td></tr>
+                  <tr><td><code>D3</code></td><td>BT TX</td><td>HC-05 RXD (via divider)</td><td>Transmit (unused by the app)</td></tr>
+                  <tr><td><code>D9</code></td><td>ENA · PWM</td><td>L298N ENA</td><td>Left wheel speed</td></tr>
+                  <tr><td><code>D8</code></td><td>IN1</td><td>L298N IN1</td><td>Left wheel direction</td></tr>
+                  <tr><td><code>D7</code></td><td>IN2</td><td>L298N IN2</td><td>Left wheel direction</td></tr>
+                  <tr><td><code>D10</code></td><td>ENB · PWM</td><td>L298N ENB</td><td>Right wheel speed</td></tr>
+                  <tr><td><code>D12</code></td><td>IN3</td><td>L298N IN3</td><td>Right wheel direction</td></tr>
+                  <tr><td><code>D11</code></td><td>IN4</td><td>L298N IN4</td><td>Right wheel direction</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Wiring checks</h3>
+            <ul class="checks">
+              <li>Take the ENA/ENB jumpers off the L298N board. With them fitted the enable pins are tied high and PWM can't change the speed.</li>
+              <li>Join the grounds: battery −, L298N GND and Arduino GND must be common.</li>
+              <li>Fit the divider on HC-05 RXD: D3 → 1&nbsp;kΩ → RXD, and RXD → 2&nbsp;kΩ → GND.</li>
+              <li>If a wheel turns the wrong way, swap that motor's two leads at the L298N.</li>
+              <li>Tie the jumper leads along the spine, clear of the rotating lobes.</li>
+            </ul>
+          </article>
+        </div>
+
+        <ul class="photo-row">
+          <li>
+            <a class="zoom" href="images/deck-uno-l298n.jpg" data-caption="Arduino Uno and L298N driver on the MDF electronics deck.">
+              <img src="images/thumbs/deck-uno-l298n.jpg" width="482" height="640" alt="Arduino Uno and L298N on the electronics deck." loading="lazy">
+            </a>
+            <p>Uno and L298N</p>
+          </li>
+          <li>
+            <a class="zoom" href="images/hc05-module.jpg" data-caption="The HC-05 Bluetooth module with its jumper leads.">
+              <img src="images/thumbs/hc05-module.jpg" width="482" height="640" alt="HC-05 Bluetooth module." loading="lazy">
+            </a>
+            <p>HC-05 module</p>
+          </li>
+          <li>
+            <a class="zoom" href="images/wiring-top.jpg" data-caption="Wiring from above: HC-05, rocker switch, battery pack, Uno and L298N along the spine.">
+              <img src="images/thumbs/wiring-top.jpg" width="482" height="640" alt="Top view of the wiring." loading="lazy">
+            </a>
+            <p>Wiring, top view</p>
+          </li>
+        </ul>
+
+        <nav class="pager" aria-label="Previous and next section">
+          <a class="pager-prev" href="#build"><small>Previous</small><strong>← Build log</strong></a>
+          <a class="pager-next" href="#console"><small>Next</small><strong>Drive console →</strong></a>
+        </nav>
+      </section>
+
+      <!-- ============================================================ 05 CONSOLE -->
+      <section class="view" id="console" data-view data-title="Drive console" aria-labelledby="console-title">
+        <header class="view-head">
+          <p class="eyebrow"><span class="eyebrow-index">05</span> Drive console</p>
+          <h2 id="console-title">Drive it from your browser</h2>
+          <p class="lead">This panel runs the same command logic as the sketch on the Uno: the same speed table, 70&nbsp;% spin turns and the 1&nbsp;s fail-safe. Hold a direction button, or use the keyboard, and watch what the L298N would receive.</p>
+        </header>
+
+        <div class="console" id="drive-console">
+          <div class="card remote">
+            <div class="card-head">
+              <h3>Remote</h3>
+              <span class="pill pill--dark" id="link-pill">Idle</span>
+            </div>
+            <div class="dpad" role="group" aria-label="Direction buttons. Hold to drive.">
+              <button class="pad pad--up" type="button" data-cmd="F" aria-label="Forward, F"><span class="pad-arrow" aria-hidden="true">▲</span><span class="pad-key">F</span></button>
+              <button class="pad pad--left" type="button" data-cmd="L" aria-label="Spin left, L"><span class="pad-arrow" aria-hidden="true">◀</span><span class="pad-key">L</span></button>
+              <button class="pad pad--stop" type="button" data-cmd="S" aria-label="Stop, S"><span class="pad-key">S</span></button>
+              <button class="pad pad--right" type="button" data-cmd="R" aria-label="Spin right, R"><span class="pad-arrow" aria-hidden="true">▶</span><span class="pad-key">R</span></button>
+              <button class="pad pad--down" type="button" data-cmd="B" aria-label="Reverse, B"><span class="pad-arrow" aria-hidden="true">▼</span><span class="pad-key">B</span></button>
+            </div>
+            <p class="remote-label">Speed keys</p>
+            <div class="speed-keys" role="group" aria-label="Speed keys">
+              <button type="button" data-cmd="0">0</button>
+              <button type="button" data-cmd="1">1</button>
+              <button type="button" data-cmd="2">2</button>
+              <button type="button" data-cmd="3">3</button>
+              <button type="button" data-cmd="4">4</button>
+              <button type="button" data-cmd="5">5</button>
+              <button type="button" data-cmd="6">6</button>
+              <button type="button" data-cmd="7">7</button>
+              <button type="button" data-cmd="8">8</button>
+              <button type="button" data-cmd="9">9</button>
+              <button type="button" data-cmd="q">q</button>
+            </div>
+            <p class="stored-speed">Stored speed: <strong id="stored-speed">PWM 200 · 78 %</strong></p>
+            <label class="check check--dark"><input type="checkbox" id="stop-on-release" checked> <span>Send <code>S</code> when a button is released (most RC apps do)</span></label>
+            <p class="remote-hint">Keyboard: arrow keys or <kbd>F</kbd> <kbd>B</kbd> <kbd>L</kbd> <kbd>R</kbd>, <kbd>Space</kbd> or <kbd>S</kbd> to stop, <kbd>0</kbd>–<kbd>9</kbd> and <kbd>Q</kbd> for speed.</p>
+          </div>
+
+          <div class="card robot-view">
+            <div class="card-head">
+              <h3>What the robot does</h3>
+              <span class="pill" id="motion-pill">Stopped</span>
+            </div>
+            <svg class="topdown" id="topdown" viewBox="0 0 320 220" role="img" aria-label="Top view of the robot. The floor moves under it as it drives.">
+              <defs>
+                <pattern id="floor-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M28 0H0V28" class="floor-line"/>
+                </pattern>
+                <clipPath id="clip-left-wheel"><rect x="92" y="44" width="16" height="92" rx="4"/></clipPath>
+                <clipPath id="clip-right-wheel"><rect x="212" y="44" width="16" height="92" rx="4"/></clipPath>
+              </defs>
+              <rect class="floor" id="floor" x="0" y="0" width="320" height="220" fill="url(#floor-grid)"/>
+              <g class="robot">
+                <rect class="rb-spine" x="155" y="96" width="10" height="92" rx="2"/>
+                <rect class="rb-axle" x="128" y="182" width="64" height="6" rx="2"/>
+                <rect class="rb-rear" x="118" y="172" width="12" height="26" rx="4"/>
+                <rect class="rb-rear" x="190" y="172" width="12" height="26" rx="4"/>
+                <rect class="rb-deck" x="136" y="110" width="48" height="50" rx="4"/>
+                <rect class="rb-board rb-board--uno" x="141" y="115" width="22" height="18" rx="2"/>
+                <rect class="rb-board rb-board--driver" x="165" y="138" width="15" height="17" rx="2"/>
+                <rect class="rb-crossbar" x="104" y="84" width="112" height="14" rx="3"/>
+                <rect class="rb-motor" x="112" y="80" width="34" height="22" rx="5"/>
+                <rect class="rb-motor" x="174" y="80" width="34" height="22" rx="5"/>
+                <g class="rb-wheel">
+                  <rect class="rb-wheel-body" x="92" y="44" width="16" height="92" rx="4"/>
+                  <g clip-path="url(#clip-left-wheel)"><g id="left-treads"></g></g>
+                </g>
+                <g class="rb-wheel">
+                  <rect class="rb-wheel-body" x="212" y="44" width="16" height="92" rx="4"/>
+                  <g clip-path="url(#clip-right-wheel)"><g id="right-treads"></g></g>
+                </g>
+                <path class="rb-arrow" id="left-arrow" d="M100 30 l-9 12 h18 z"/>
+                <path class="rb-arrow" id="right-arrow" d="M220 30 l-9 12 h18 z"/>
+                <path class="rb-front" d="M150 70 l10 -12 l10 12"/>
+              </g>
+            </svg>
+            <div class="wheel-readouts">
+              <div class="wheel-readout">
+                <h4>Left wheel <small>channel A</small></h4>
+                <dl class="pins">
+                  <div><dt>IN1 · D8</dt><dd id="pin-in1" class="level">LOW</dd></div>
+                  <div><dt>IN2 · D7</dt><dd id="pin-in2" class="level">LOW</dd></div>
+                  <div><dt>ENA · D9</dt><dd id="pin-ena">PWM 0</dd></div>
+                </dl>
+                <div class="duty" aria-hidden="true"><span id="duty-left"></span></div>
+              </div>
+              <div class="wheel-readout">
+                <h4>Right wheel <small>channel B</small></h4>
+                <dl class="pins">
+                  <div><dt>IN3 · D12</dt><dd id="pin-in3" class="level">LOW</dd></div>
+                  <div><dt>IN4 · D11</dt><dd id="pin-in4" class="level">LOW</dd></div>
+                  <div><dt>ENB · D10</dt><dd id="pin-enb">PWM 0</dd></div>
+                </dl>
+                <div class="duty" aria-hidden="true"><span id="duty-right"></span></div>
+              </div>
+            </div>
+            <div class="watchdog" id="watchdog">
+              <span class="watchdog-label">Link watchdog</span>
+              <div class="watchdog-bar" aria-hidden="true"><span id="watchdog-fill"></span></div>
+              <output id="watchdog-time">no command yet</output>
+            </div>
+          </div>
+
+          <div class="card serial">
+            <div class="card-head">
+              <h3>Serial monitor <small>9600 baud</small></h3>
+              <button class="link-button" type="button" id="serial-clear">Clear</button>
+            </div>
+            <ol class="serial-log" id="serial-log"></ol>
+          </div>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <p class="card-kicker">Speed keys</p>
+            <h3>Stored, not applied</h3>
+            <p><code>0</code>–<code>9</code> and <code>q</code> only change the stored speed. The wheels pick it up with the next direction command, and because the app keeps re-sending a held button that is almost instant.</p>
+          </article>
+          <article class="card">
+            <p class="card-kicker">Turning</p>
+            <h3>Spin turns at 70&nbsp;%</h3>
+            <p><code>L</code> and <code>R</code> run the wheels in opposite directions at 70&nbsp;% of the stored speed: PWM 140 at the power-on value of 200.</p>
+          </article>
+          <article class="card">
+            <p class="card-kicker">Safety</p>
+            <h3>Fail-safe after 1&nbsp;s</h3>
+            <p>Untick "Send S" above, drive, then let go. Once no character has arrived for more than 1000&nbsp;ms, the sketch stops both wheels.</p>
+          </article>
+        </div>
+
+        <nav class="pager" aria-label="Previous and next section">
+          <a class="pager-prev" href="#electronics"><small>Previous</small><strong>← Electronics</strong></a>
+          <a class="pager-next" href="#firmware"><small>Next</small><strong>Firmware →</strong></a>
+        </nav>
+      </section>
+
+      <!-- ============================================================ 06 FIRMWARE -->
+      <section class="view" id="firmware" data-view data-title="Firmware" aria-labelledby="firmware-title">
+        <header class="view-head">
+          <p class="eyebrow"><span class="eyebrow-index">06</span> Firmware</p>
+          <h2 id="firmware-title">The sketch on the Uno</h2>
+          <p class="lead">One file. The only library it needs is SoftwareSerial, which ships with the Arduino IDE.</p>
+        </header>
+
+        <div class="firmware-layout">
+          <div class="card code-card">
+            <div class="code-head">
+              <span class="code-path">arduino/StairClimberBT/StairClimberBT.ino</span>
+              <div class="code-actions">
+                <button class="button button--small" type="button" id="code-copy" disabled>Copy</button>
+                <a class="button button--small" id="code-download" href="https://raw.githubusercontent.com/nishantpandure43-tech/stair-climber-robot/main/arduino/StairClimberBT/StairClimberBT.ino" download="StairClimberBT.ino">Download</a>
+                <a class="button button--small" href="https://github.com/nishantpandure43-tech/stair-climber-robot/blob/main/arduino/StairClimberBT/StairClimberBT.ino">GitHub ↗</a>
+              </div>
+            </div>
+            <div class="code-body" id="code-body"
+                 data-src="https://raw.githubusercontent.com/nishantpandure43-tech/stair-climber-robot/main/arduino/StairClimberBT/StairClimberBT.ino"
+                 data-fallback="../arduino/StairClimberBT/StairClimberBT.ino">
+              <pre class="gutter" id="code-gutter" aria-hidden="true"></pre>
+              <pre class="code"><code id="code-view">Loading the sketch…</code></pre>
+            </div>
+          </div>
+
+          <div class="firmware-side">
+            <article class="card">
+              <h3>Flash and pair</h3>
+              <ol class="checklist" data-store="scr-flash">
+                <li><label><input type="checkbox" data-item="open"> <span>Open <code>arduino/StairClimberBT/StairClimberBT.ino</code> in the Arduino IDE.</span></label></li>
+                <li><label><input type="checkbox" data-item="board"> <span>Choose <em>Tools → Board → Arduino Uno</em> and the robot's COM port.</span></label></li>
+                <li><label><input type="checkbox" data-item="pins"> <span>Check that the pin constants at the top match your wiring.</span></label></li>
+                <li><label><input type="checkbox" data-item="upload"> <span>Upload. The HC-05 sits on D2/D3, so it can stay connected.</span></label></li>
+                <li><label><input type="checkbox" data-item="pair"> <span>Switch the robot on and pair the phone with the HC-05 (PIN 1234 or 0000).</span></label></li>
+                <li><label><input type="checkbox" data-item="drive"> <span>Connect from the RC-car app and drive. The serial monitor at 9600 baud shows each command.</span></label></li>
+              </ol>
+            </article>
+            <article class="card">
+              <h3>Command set</h3>
+              <div class="table-wrap">
+                <table class="command-table">
+                  <thead><tr><th scope="col">Key</th><th scope="col">Action</th><th scope="col">Left / right</th></tr></thead>
+                  <tbody>
+                    <tr><td><kbd>F</kbd></td><td>Forward, climb</td><td>+speed / +speed</td></tr>
+                    <tr><td><kbd>B</kbd></td><td>Reverse</td><td>−speed / −speed</td></tr>
+                    <tr><td><kbd>L</kbd></td><td>Spin left</td><td>−70 % / +70 %</td></tr>
+                    <tr><td><kbd>R</kbd></td><td>Spin right</td><td>+70 % / −70 %</td></tr>
+                    <tr><td><kbd>S</kbd></td><td>Stop</td><td>0 / 0</td></tr>
+                    <tr><td><kbd>0</kbd>–<kbd>9</kbd></td><td>Store speed level</td><td>PWM 100 … 235</td></tr>
+                    <tr><td><kbd>q</kbd></td><td>Store full speed</td><td>PWM 255</td></tr>
+                    <tr><td>other</td><td>Ignored (lights, horn …)</td><td>no change</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>Speed key → PWM</h3>
+            <span class="pill">map(level, 0, 9, 100, 235)</span>
+          </div>
+          <ul class="speed-bars">
+            <li><kbd>0</kbd><span class="speed-bar"><span style="--w: 39.2%"></span></span><span>100 · 39 %</span></li>
+            <li><kbd>1</kbd><span class="speed-bar"><span style="--w: 45.1%"></span></span><span>115 · 45 %</span></li>
+            <li><kbd>2</kbd><span class="speed-bar"><span style="--w: 51%"></span></span><span>130 · 51 %</span></li>
+            <li><kbd>3</kbd><span class="speed-bar"><span style="--w: 56.9%"></span></span><span>145 · 57 %</span></li>
+            <li><kbd>4</kbd><span class="speed-bar"><span style="--w: 62.7%"></span></span><span>160 · 63 %</span></li>
+            <li><kbd>5</kbd><span class="speed-bar"><span style="--w: 68.6%"></span></span><span>175 · 69 %</span></li>
+            <li><kbd>6</kbd><span class="speed-bar"><span style="--w: 74.5%"></span></span><span>190 · 75 %</span></li>
+            <li><kbd>7</kbd><span class="speed-bar"><span style="--w: 80.4%"></span></span><span>205 · 80 %</span></li>
+            <li><kbd>8</kbd><span class="speed-bar"><span style="--w: 86.3%"></span></span><span>220 · 86 %</span></li>
+            <li><kbd>9</kbd><span class="speed-bar"><span style="--w: 92.2%"></span></span><span>235 · 92 %</span></li>
+            <li><kbd>q</kbd><span class="speed-bar"><span style="--w: 100%"></span></span><span>255 · 100 %</span></li>
+          </ul>
+          <p class="note">The robot powers up at PWM 200 (78&nbsp;%) until a speed key is pressed. Levels start at 100 because the gear motors stall on a step below that.</p>
+        </article>
+
+        <nav class="pager" aria-label="Previous and next section">
+          <a class="pager-prev" href="#console"><small>Previous</small><strong>← Drive console</strong></a>
+          <a class="pager-next" href="#specs"><small>Next</small><strong>Specs &amp; parts →</strong></a>
+        </nav>
+      </section>
+
+      <!-- ============================================================ 07 SPECS -->
+      <section class="view" id="specs" data-view data-title="Specs and parts" aria-labelledby="specs-title">
+        <header class="view-head">
+          <p class="eyebrow"><span class="eyebrow-index">07</span> Specs &amp; parts</p>
+          <h2 id="specs-title">What it's made of</h2>
+          <p class="lead">Confirmed values are marked green. Anything still to be measured on the robot or read from the CAD files is flagged, not guessed.</p>
+        </header>
+
+        <div class="spec-grid">
+          <div class="spec"><span class="spec-label">Drive wheels</span><span class="spec-value">2 × tri-lobe, laser-cut MDF</span><span class="pill pill--go">Confirmed</span></div>
+          <div class="spec"><span class="spec-label">Wheel span / thickness</span><span class="spec-value">—</span><span class="pill pill--wait">To measure</span></div>
+          <div class="spec"><span class="spec-label">Rear wheels</span><span class="spec-value">2 × small rubber-tyred, steel axle, passive</span><span class="pill pill--go">Confirmed</span></div>
+          <div class="spec"><span class="spec-label">Frame</span><span class="spec-value">Aluminium sections in a T, bolted with brackets and gussets</span><span class="pill pill--go">Confirmed</span></div>
+          <div class="spec"><span class="spec-label">Drive motors</span><span class="spec-value">2 × geared DC; voltage and rpm open</span><span class="pill pill--wait">To confirm</span></div>
+          <div class="spec"><span class="spec-label">Controller</span><span class="spec-value">Arduino Uno</span><span class="pill pill--go">Confirmed</span></div>
+          <div class="spec"><span class="spec-label">Motor driver</span><span class="spec-value">L298N dual H-bridge</span><span class="pill pill--go">Confirmed</span></div>
+          <div class="spec"><span class="spec-label">Wireless</span><span class="spec-value">HC-05 Bluetooth serial</span><span class="pill pill--go">Confirmed</span></div>
+          <div class="spec"><span class="spec-label">Power</span><span class="spec-value">Battery pack + rocker switch; voltage open</span><span class="pill pill--wait">To confirm</span></div>
+          <div class="spec"><span class="spec-label">Highest step climbed</span><span class="spec-value">—</span><span class="pill pill--wait">To measure</span></div>
+          <div class="spec"><span class="spec-label">Overall size / mass</span><span class="spec-value">—</span><span class="pill pill--wait">To measure</span></div>
+        </div>
+
+        <article class="card card--note">
+          <h3>CAD material vs. the real wheel</h3>
+          <p>The SolidWorks wheel part has <strong>Nylon 6/10</strong> assigned as its material, but the wheels on the robot are laser-cut <strong>MDF</strong>. Mass and strength figures from the CAD file therefore don't describe the real wheels.</p>
+        </article>
+
+        <article class="card bom" id="bom">
+          <div class="card-head">
+            <h3>Parts checklist</h3>
+            <span class="bom-progress"><output id="bom-count">0</output> / 13 ticked</span>
+          </div>
+          <div class="filters" role="group" aria-label="Filter parts" data-filter-group data-filter-target="#bom-rows">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="mechanical" aria-pressed="false">Mechanical</button>
+            <button class="chip" type="button" data-filter="electronics" aria-pressed="false">Electronics &amp; motors</button>
+            <button class="chip" type="button" data-filter="power" aria-pressed="false">Power</button>
+            <button class="chip" type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+          </div>
+          <div class="table-wrap">
+            <table class="bom-table">
+              <thead><tr><th scope="col"><span class="visually-hidden">Ticked</span></th><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">Notes</th></tr></thead>
+              <tbody id="bom-rows">
+                <tr data-category="mechanical"><td><input type="checkbox" data-part="wheel" aria-label="Tri-lobe wheel ticked"></td><td>Tri-lobe wheel, laser-cut MDF</td><td>2</td><td>Profile from the SolidWorks part</td></tr>
+                <tr data-category="mechanical"><td><input type="checkbox" data-part="hub" aria-label="Hub disc ticked"></td><td>MDF hub disc, D-bore, 4 bolt holes</td><td>2+</td><td>Locks each wheel to its motor shaft</td></tr>
+                <tr data-category="electronics"><td><input type="checkbox" data-part="motor" aria-label="Gear motor ticked"></td><td>Geared DC motor</td><td>2</td><td>Voltage / rpm to confirm</td></tr>
+                <tr data-category="mechanical"><td><input type="checkbox" data-part="alu" aria-label="Aluminium sections ticked"></td><td>Aluminium sections: cross-bar, spine, brackets</td><td>1 set</td><td>Bolted T-frame</td></tr>
+                <tr data-category="mechanical"><td><input type="checkbox" data-part="gussets" aria-label="Gussets ticked"></td><td>Corner gussets and T-joint plate</td><td>1 set</td><td>Stiffen the frame joints</td></tr>
+                <tr data-category="mechanical"><td><input type="checkbox" data-part="rear" aria-label="Rear wheels ticked"></td><td>Rear rubber wheels + steel axle</td><td>2 + 1</td><td>Passive support</td></tr>
+                <tr data-category="electronics"><td><input type="checkbox" data-part="uno" aria-label="Arduino Uno ticked"></td><td>Arduino Uno</td><td>1</td><td>Controller</td></tr>
+                <tr data-category="electronics"><td><input type="checkbox" data-part="l298n" aria-label="L298N ticked"></td><td>L298N dual H-bridge module</td><td>1</td><td>Motor driver; remove ENA/ENB jumpers</td></tr>
+                <tr data-category="electronics"><td><input type="checkbox" data-part="hc05" aria-label="HC-05 ticked"></td><td>HC-05 Bluetooth module</td><td>1</td><td>Phone link, 9600 baud</td></tr>
+                <tr data-category="power"><td><input type="checkbox" data-part="battery" aria-label="Battery pack ticked"></td><td>Battery pack</td><td>1</td><td>Voltage / capacity to confirm</td></tr>
+                <tr data-category="power"><td><input type="checkbox" data-part="switch" aria-label="Rocker switch ticked"></td><td>Rocker switch</td><td>1</td><td>Main ON/OFF</td></tr>
+                <tr data-category="mechanical"><td><input type="checkbox" data-part="deck" aria-label="Electronics deck ticked"></td><td>MDF electronics deck</td><td>1</td><td>Carries the Uno and L298N</td></tr>
+                <tr data-category="hardware"><td><input type="checkbox" data-part="hardware" aria-label="Wires and fasteners ticked"></td><td>Jumper wires, power wire, cable ties, nuts and bolts</td><td>—</td><td>As needed</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="link-button" type="button" id="bom-reset">Clear all ticks</button>
+        </article>
+
+        <h3 class="section-title">Test plan</h3>
+        <div class="grid grid--3 tests">
+          <article class="card test-card"><span class="pill pill--wait">Not run yet</span><h4>Bluetooth control</h4><p>Pair, send every command, and confirm each wheel turns the right way.</p></article>
+          <article class="card test-card"><span class="pill pill--wait">Not run yet</span><h4>Flat-floor driving</h4><p>Forward, reverse and spin turns on a smooth floor; check it tracks straight.</p></article>
+          <article class="card test-card"><span class="pill pill--wait">Not run yet</span><h4>Single step</h4><p>Square approach to one step; record the riser height and successes out of 10 tries.</p></article>
+          <article class="card test-card"><span class="pill pill--wait">Not run yet</span><h4>Full staircase</h4><p>Consecutive steps; record steps climbed, time per step, slips and any tipping.</p></article>
+          <article class="card test-card"><span class="pill pill--wait">Not run yet</span><h4>Payload</h4><p>Add known masses to the deck and repeat the single-step test to find the limit.</p></article>
+          <article class="card test-card"><span class="pill pill--wait">Not run yet</span><h4>Battery life</h4><p>Run continuous drive-and-climb cycles and record the run time per charge.</p></article>
+        </div>
+
+        <article class="card card--warn">
+          <h3>Safety</h3>
+          <ul class="safety-list">
+            <li>Test on stairs with a spotter standing below the robot: it can tip backwards in the middle of a vault.</li>
+            <li>Switch off at the rocker switch before touching the wheels or wiring; the lobes can pinch fingers.</li>
+            <li>Keep jumper leads tied down and clear of the rotating wheels.</li>
+            <li>Check the L298N heatsink after long climbs; it runs hot at high motor current.</li>
+            <li>Re-check the wheel-hub and frame bolts after every test session.</li>
+            <li>Charge and store the battery the way its chemistry requires, and never leave it charging unattended.</li>
+          </ul>
+        </article>
+
+        <nav class="pager" aria-label="Previous and next section">
+          <a class="pager-prev" href="#firmware"><small>Previous</small><strong>← Firmware</strong></a>
+          <a class="pager-next" href="#team"><small>Next</small><strong>Team &amp; credits →</strong></a>
+        </nav>
+      </section>
+
+      <!-- ============================================================ 08 TEAM -->
+      <section class="view" id="team" data-view data-title="Team and credits" aria-labelledby="team-title">
+        <header class="view-head">
+          <p class="eyebrow"><span class="eyebrow-index">08</span> Team &amp; credits</p>
+          <h2 id="team-title">People, credits and what's next</h2>
+        </header>
+
+        <div class="grid grid--2">
+          <article class="card">
+            <p class="card-kicker">Project team</p>
+            <h3>Group 17 · Makerspace</h3>
+            <dl class="facts">
+              <div><dt>Team members</dt><dd>To be added</dd></div>
+              <div><dt>Project guide</dt><dd>To be added</dd></div>
+            </dl>
+          </article>
+          <article class="card">
+            <p class="card-kicker">About this site</p>
+            <h3>Documentation &amp; credits</h3>
+            <p>This redesigned documentation site is maintained by Nishant Pandure (<a href="https://github.com/nishantpandure43-tech">@nishantpandure43-tech</a>).</p>
+            <p>The photographs, CAD screenshots and reference firmware come from the Group 17 Stair Climber project, first documented by <a href="https://github.com/sudarshanasane">@sudarshanasane</a> at <a href="https://sudarshanasane.github.io/stairclimber/">sudarshanasane.github.io/stairclimber</a>.</p>
+          </article>
+        </div>
+
+        <article class="card">
+          <h3>Next upgrades</h3>
+          <ul class="roadmap">
+            <li><span class="roadmap-tag">Grip</span>Rubber strip along the lobe edges for more traction on the step nose.</li>
+            <li><span class="roadmap-tag">Safety</span>MPU-6050 tilt sensor to warn before the robot tips backwards.</li>
+            <li><span class="roadmap-tag">Wheels</span>Lighter, stiffer wheels in acrylic or plywood.</li>
+            <li><span class="roadmap-tag">Housing</span>An enclosure to protect the electronics.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>References</h3>
+          <ul class="refs">
+            <li><a href="https://docs.arduino.cc/hardware/uno-rev3/">Arduino Uno Rev3</a> · official hardware documentation</li>
+            <li><a href="https://docs.arduino.cc/learn/built-in-libraries/software-serial/">SoftwareSerial library</a> · Arduino reference</li>
+            <li><a href="https://www.st.com/resource/en/datasheet/l298.pdf">L298 dual full-bridge driver</a> · STMicroelectronics datasheet</li>
+            <li>HC-05 Bluetooth serial module · module datasheet and AT-command reference</li>
+            <li>SOLIDWORKS · wheel part and chassis assembly</li>
+          </ul>
+        </article>
+
+        <nav class="pager" aria-label="Previous section">
+          <a class="pager-prev" href="#specs"><small>Previous</small><strong>← Specs &amp; parts</strong></a>
+          <a class="pager-next" href="#overview"><small>Back to start</small><strong>Overview ↺</strong></a>
+        </nav>
+      </section>
+
+      <footer class="site-foot">
+        <span>Stair Climber · Group 17 Makerspace project</span>
+        <span>Updated 28 November 2026 · <a href="https://github.com/nishantpandure43-tech/stair-climber-robot">Source on GitHub</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <div class="lightbox-frame">
+      <img id="lightbox-image" src="data:," alt="">
+      <div class="lightbox-bar">
+        <p id="lightbox-caption"></p>
+        <div class="lightbox-buttons">
+          <span class="lightbox-count" id="lightbox-count"></span>
+          <button class="button button--small" type="button" data-lightbox="prev" aria-label="Previous photo">←</button>
+          <button class="button button--small" type="button" data-lightbox="next" aria-label="Next photo">→</button>
+          <button class="button button--small button--primary" type="button" data-lightbox="close">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
